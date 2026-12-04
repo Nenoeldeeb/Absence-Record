@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar Screen — Absence Record Design</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="design-toolbar.js" defer></script>
+</head>
+<body>
+  <header class="inspector-header">
+    <div class="inspector-row">
+      <a href="index.html" class="inspector-brand">
+        <span class="inspector-brand-dot" aria-hidden="true"></span>
+        <span data-en="Absence Record" data-ar="سجل الغياب">Absence Record</span>
+      </a>
+      <nav class="inspector-nav" aria-label="Design pages">
+        <a href="index.html" data-en="Hub" data-ar="الرئيسية">Hub</a>
+        <a href="students.html" data-en="Students" data-ar="الطلاب">Students</a>
+        <a href="calendar.html" aria-current="page" data-en="Calendar" data-ar="التقويم">Calendar</a>
+        <a href="schedule.html" data-en="Schedule" data-ar="الجدول">Schedule</a>
+        <a href="student-detail.html" data-en="Student Detail" data-ar="تفاصيل الطالب">Student Detail</a>
+        <a href="dialogs.html" data-en="All Dialogs" data-ar="جميع النوافذ">All Dialogs</a>
+      </nav>
+      <div class="inspector-controls">
+        <div class="ctrl-group" role="group" aria-label="Theme">
+          <button type="button" class="ctrl-btn" data-ctrl="theme=light" aria-pressed="true">Light</button>
+          <button type="button" class="ctrl-btn" data-ctrl="theme=dark" aria-pressed="false">Dark</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Language">
+          <button type="button" class="ctrl-btn" data-ctrl="lang=en" aria-pressed="true">EN</button>
+          <button type="button" class="ctrl-btn" data-ctrl="lang=ar" aria-pressed="false">AR</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Device">
+          <button type="button" class="ctrl-btn" data-ctrl="device=phone" aria-pressed="true">Phone</button>
+          <button type="button" class="ctrl-btn" data-ctrl="device=tablet" aria-pressed="false">Tablet</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Orientation">
+          <button type="button" class="ctrl-btn" data-ctrl="orient=portrait" aria-pressed="true">Portrait</button>
+          <button type="button" class="ctrl-btn" data-ctrl="orient=landscape" aria-pressed="false">Landscape</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Font scale">
+          <button type="button" class="ctrl-btn" data-ctrl="scale=1" aria-pressed="true">100%</button>
+          <button type="button" class="ctrl-btn" data-ctrl="scale=1.3" aria-pressed="false">130%</button>
+        </div>
+      </div>
+    </div>
+    <div class="state-bar" role="group" aria-label="Screen states">
+      <span class="state-bar-label">State:</span>
+      <button type="button" class="state-pill is-active" data-switch-state="default">Unassigned Filter</button>
+      <button type="button" class="state-pill" data-switch-state="filtered">Classes Selected</button>
+      <button type="button" class="state-pill" data-switch-state="no-classes">No Classes</button>
+      <button type="button" class="state-pill" data-switch-state="snackbar">Snackbar (Undo)</button>
+      <button type="button" class="state-pill" data-switch-state="snackbar-error">Snackbar (Error)</button>
+      <span class="state-bar-label" style="margin-inline-start: 8px;">Dialogs:</span>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-attendance-partial">Attendance (Partial)</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-attendance-complete">Attendance (Complete)</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-attendance-empty">Attendance (Empty)</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-attendance-future">Attendance (Future)</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-attendance-dropdown">Attendance (Filter Open)</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="device-frame" data-device="phone" data-orient="portrait">
+      <div class="status-bar"><span>9:41</span><span>5G · 100%</span></div>
+
+      <!-- STATE 1: DEFAULT (UNASSIGNED FILTER) -->
+      <div class="app-scaffold is-visible" data-state-panel="default">
+        <div class="app-body">
+          <div class="calendar-split">
+            <div class="calendar-split-status">
+              <div class="t-label-medium" style="color: var(--md-on-surface-variant);" data-en="Unassigned only" data-ar="غير المسجلين فقط">Unassigned only</div>
+              <div class="t-label-small" style="color: var(--md-on-surface-variant);" data-en="Also filters Students" data-ar="تُصفّي الطلاب أيضاً">Also filters Students</div>
+            </div>
+            <div class="calendar-split-main">
+              <div class="calendar-container">
+                <div class="calendar-header">
+                  <button type="button" class="m3-icon-btn" aria-label="Previous month"><span class="icon" data-icon="chevron_left"></span></button>
+                  <span class="t-title-medium" dir="auto" data-en="November 2026" data-ar="نوفمبر 2026">November 2026</span>
+                  <button type="button" class="m3-icon-btn" aria-label="Next month"><span class="icon" data-icon="chevron_right"></span></button>
+                </div>
+                <div class="calendar-weekdays t-body-medium" style="font-weight: 700;">
+                  <span data-en="Sat" data-ar="س">Sat</span>
+                  <span data-en="Sun" data-ar="ح">Sun</span>
+                  <span data-en="Mon" data-ar="ن">Mon</span>
+                  <span data-en="Tue" data-ar="ث">Tue</span>
+                  <span data-en="Wed" data-ar="ر">Wed</span>
+                  <span data-en="Thu" data-ar="خ">Thu</span>
+                  <span data-en="Fri" data-ar="ج">Fri</span>
+                </div>
+                <div class="calendar-grid">
+                  <div class="day-cell-wrap"></div>
+                  <div class="day-cell-wrap"><div class="day-cell">1</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">2</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">3</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">4</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">5</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">6</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">7</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">8</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">9</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">10</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">11</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">12</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">13</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">14</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">15</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">16</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">17</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">18</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">19</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">20</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">21</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">22</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">23</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">24</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">25</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">26</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">27</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">28</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-today is-marked">29</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">30</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-legend calendar-split-legend t-label-medium">
+              <span class="legend-item"><span class="legend-dot is-marked"></span><span data-en="Marked" data-ar="تم التسجيل">Marked</span></span>
+              <span class="legend-item"><span class="legend-dot is-today"></span><span data-en="Today" data-ar="اليوم">Today</span></span>
+              <span class="legend-item"><span class="legend-dot is-marked-today"></span><span data-en="Marked today" data-ar="اليوم وتم التسجيل">Marked today</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 2: CLASSES SELECTED -->
+      <div class="app-scaffold" data-state-panel="filtered">
+        <div class="app-body">
+          <div class="calendar-split">
+            <div class="calendar-split-status">
+              <div class="t-label-medium" style="color: var(--md-on-surface-variant);" data-en="2 classes selected" data-ar="تم اختيار 2 صفوف">2 classes selected</div>
+              <div class="t-label-small" style="color: var(--md-on-surface-variant);" data-en="Also filters Students" data-ar="تُصفّي الطلاب أيضاً">Also filters Students</div>
+            </div>
+            <div class="calendar-split-main">
+              <div class="calendar-container">
+                <div class="calendar-header">
+                  <button type="button" class="m3-icon-btn" aria-label="Previous month"><span class="icon" data-icon="chevron_left"></span></button>
+                  <span class="t-title-medium" dir="auto" data-en="November 2026" data-ar="نوفمبر 2026">November 2026</span>
+                  <button type="button" class="m3-icon-btn" aria-label="Next month"><span class="icon" data-icon="chevron_right"></span></button>
+                </div>
+                <div class="calendar-weekdays t-body-medium" style="font-weight: 700;">
+                  <span data-en="Sat" data-ar="س">Sat</span><span data-en="Sun" data-ar="ح">Sun</span><span data-en="Mon" data-ar="ن">Mon</span><span data-en="Tue" data-ar="ث">Tue</span><span data-en="Wed" data-ar="ر">Wed</span><span data-en="Thu" data-ar="خ">Thu</span><span data-en="Fri" data-ar="ج">Fri</span>
+                </div>
+                <div class="calendar-grid">
+                  <div class="day-cell-wrap"></div>
+                  <div class="day-cell-wrap"><div class="day-cell">1</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">2</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">3</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">4</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">5</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">6</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">7</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">8</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">9</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">10</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">11</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">12</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">13</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">14</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">15</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">16</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">17</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">18</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">19</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">20</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">21</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">22</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">23</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">24</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">25</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">26</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">27</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">28</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-today">29</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">30</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-legend calendar-split-legend t-label-medium">
+              <span class="legend-item"><span class="legend-dot is-marked"></span><span data-en="Marked" data-ar="تم التسجيل">Marked</span></span>
+              <span class="legend-item"><span class="legend-dot is-today"></span><span data-en="Today" data-ar="اليوم">Today</span></span>
+              <span class="legend-item"><span class="legend-dot is-marked-today"></span><span data-en="Marked today" data-ar="اليوم وتم التسجيل">Marked today</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 3: NO CLASSES YET -->
+      <div class="app-scaffold" data-state-panel="no-classes">
+        <div class="app-body">
+          <div class="calendar-split">
+            <div class="calendar-split-status">
+              <div class="t-label-medium" style="color: var(--md-on-surface-variant);" data-en="No classes yet" data-ar="لا توجد صفوف بعد">No classes yet</div>
+            </div>
+            <div class="calendar-split-main">
+              <div class="calendar-container">
+                <div class="calendar-header">
+                  <button type="button" class="m3-icon-btn" aria-label="Previous month"><span class="icon" data-icon="chevron_left"></span></button>
+                  <span class="t-title-medium" dir="auto" data-en="November 2026" data-ar="نوفمبر 2026">November 2026</span>
+                  <button type="button" class="m3-icon-btn" aria-label="Next month"><span class="icon" data-icon="chevron_right"></span></button>
+                </div>
+                <div class="calendar-weekdays t-body-medium" style="font-weight: 700;">
+                  <span data-en="Sat" data-ar="س">Sat</span><span data-en="Sun" data-ar="ح">Sun</span><span data-en="Mon" data-ar="ن">Mon</span><span data-en="Tue" data-ar="ث">Tue</span><span data-en="Wed" data-ar="ر">Wed</span><span data-en="Thu" data-ar="خ">Thu</span><span data-en="Fri" data-ar="ج">Fri</span>
+                </div>
+                <div class="calendar-grid">
+                  <div class="day-cell-wrap"></div>
+                  <div class="day-cell-wrap"><div class="day-cell">1</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">2</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">3</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">4</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">5</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">6</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">7</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">8</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">9</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">10</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">11</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">12</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">13</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">14</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">15</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">16</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">17</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">18</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">19</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">20</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">21</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">22</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">23</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">24</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">25</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">26</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">27</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">28</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-today">29</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">30</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-legend calendar-split-legend t-label-medium">
+              <span class="legend-item"><span class="legend-dot is-marked"></span><span data-en="Marked" data-ar="تم التسجيل">Marked</span></span>
+              <span class="legend-item"><span class="legend-dot is-today"></span><span data-en="Today" data-ar="اليوم">Today</span></span>
+              <span class="legend-item"><span class="legend-dot is-marked-today"></span><span data-en="Marked today" data-ar="اليوم وتم التسجيل">Marked today</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 4: SNACKBAR (UNDO) -->
+      <div class="app-scaffold" data-state-panel="snackbar">
+        <div class="app-body">
+          <div class="calendar-split">
+            <div class="calendar-split-status">
+              <div class="t-label-medium" style="color: var(--md-on-surface-variant);" data-en="1 class selected" data-ar="تم اختيار صف واحد">1 class selected</div>
+              <div class="t-label-small" style="color: var(--md-on-surface-variant);" data-en="Also filters Students" data-ar="تُصفّي الطلاب أيضاً">Also filters Students</div>
+            </div>
+            <div class="calendar-split-main">
+              <div class="calendar-container">
+                <div class="calendar-header">
+                  <button type="button" class="m3-icon-btn" aria-label="Previous month"><span class="icon" data-icon="chevron_left"></span></button>
+                  <span class="t-title-medium" dir="auto" data-en="November 2026" data-ar="نوفمبر 2026">November 2026</span>
+                  <button type="button" class="m3-icon-btn" aria-label="Next month"><span class="icon" data-icon="chevron_right"></span></button>
+                </div>
+                <div class="calendar-weekdays t-body-medium" style="font-weight: 700;">
+                  <span data-en="Sat" data-ar="س">Sat</span><span data-en="Sun" data-ar="ح">Sun</span><span data-en="Mon" data-ar="ن">Mon</span><span data-en="Tue" data-ar="ث">Tue</span><span data-en="Wed" data-ar="ر">Wed</span><span data-en="Thu" data-ar="خ">Thu</span><span data-en="Fri" data-ar="ج">Fri</span>
+                </div>
+                <div class="calendar-grid">
+                  <div class="day-cell-wrap"></div>
+                  <div class="day-cell-wrap"><div class="day-cell">1</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">2</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">3</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">4</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">5</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">6</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">7</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">8</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">9</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">10</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">11</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">12</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">13</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">14</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">15</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">16</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">17</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">18</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">19</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">20</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">21</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">22</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">23</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">24</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">25</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">26</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">27</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">28</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-today is-marked">29</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">30</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-legend calendar-split-legend t-label-medium">
+              <span class="legend-item"><span class="legend-dot is-marked"></span><span data-en="Marked" data-ar="تم التسجيل">Marked</span></span>
+              <span class="legend-item"><span class="legend-dot is-today"></span><span data-en="Today" data-ar="اليوم">Today</span></span>
+              <span class="legend-item"><span class="legend-dot is-marked-today"></span><span data-en="Marked today" data-ar="اليوم وتم التسجيل">Marked today</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="m3-snackbar" role="status">
+          <span class="m3-snackbar-text t-body-medium" data-en="Ahmed Hassan marked present." data-ar="تم تسجيل Ahmed Hassan حاضراً.">Ahmed Hassan marked present.</span>
+          <button type="button" class="m3-snackbar-action t-label-large" data-en="Undo" data-ar="تراجع">Undo</button>
+        </div>
+      </div>
+
+      <!-- STATE 5: SNACKBAR (ERROR) -->
+      <div class="app-scaffold" data-state-panel="snackbar-error">
+        <div class="app-body">
+          <div class="calendar-split">
+            <div class="calendar-split-status">
+              <div class="t-label-medium" style="color: var(--md-on-surface-variant);" data-en="Unassigned only" data-ar="غير المسجلين فقط">Unassigned only</div>
+              <div class="t-label-small" style="color: var(--md-on-surface-variant);" data-en="Also filters Students" data-ar="تُصفّي الطلاب أيضاً">Also filters Students</div>
+            </div>
+            <div class="calendar-split-main">
+              <div class="calendar-container">
+                <div class="calendar-header">
+                  <button type="button" class="m3-icon-btn" aria-label="Previous month"><span class="icon" data-icon="chevron_left"></span></button>
+                  <span class="t-title-medium" dir="auto" data-en="November 2026" data-ar="نوفمبر 2026">November 2026</span>
+                  <button type="button" class="m3-icon-btn" aria-label="Next month"><span class="icon" data-icon="chevron_right"></span></button>
+                </div>
+                <div class="calendar-weekdays t-body-medium" style="font-weight: 700;">
+                  <span data-en="Sat" data-ar="س">Sat</span><span data-en="Sun" data-ar="ح">Sun</span><span data-en="Mon" data-ar="ن">Mon</span><span data-en="Tue" data-ar="ث">Tue</span><span data-en="Wed" data-ar="ر">Wed</span><span data-en="Thu" data-ar="خ">Thu</span><span data-en="Fri" data-ar="ج">Fri</span>
+                </div>
+                <div class="calendar-grid">
+                  <div class="day-cell-wrap"></div>
+                  <div class="day-cell-wrap"><div class="day-cell">1</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">2</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">3</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">4</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">5</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">6</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">7</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">8</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">9</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">10</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">11</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">12</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">13</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">14</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">15</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">16</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">17</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-marked">18</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">19</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">20</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">21</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">22</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">23</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">24</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">25</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">26</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">27</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">28</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell is-today is-marked">29</div></div>
+                  <div class="day-cell-wrap"><div class="day-cell">30</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="calendar-legend calendar-split-legend t-label-medium">
+              <span class="legend-item"><span class="legend-dot is-marked"></span><span data-en="Marked" data-ar="تم التسجيل">Marked</span></span>
+              <span class="legend-item"><span class="legend-dot is-today"></span><span data-en="Today" data-ar="اليوم">Today</span></span>
+              <span class="legend-item"><span class="legend-dot is-marked-today"></span><span data-en="Marked today" data-ar="اليوم وتم التسجيل">Marked today</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="m3-snackbar" role="status">
+          <span class="m3-snackbar-text t-body-medium" data-en="Database operation failed." data-ar="فشلت عملية قاعدة البيانات.">Database operation failed.</span>
+        </div>
+      </div>
+
+      <div class="nav-gesture-bar"><div class="nav-gesture-pill"></div></div>
+
+      <!-- DIALOG 1: ATTENDANCE PARTIAL -->
+      <dialog id="dlg-attendance-partial" class="m3-dialog is-attendance-dialog" closedby="any" aria-labelledby="dlg-att-1">
+        <div class="attendance-dialog-header">
+          <h2 id="dlg-att-1" class="m3-dialog-title is-centered t-title-medium" data-en="Mark Attendance for Sunday, Nov 29, 2026" data-ar="تسجيل الحضور ليوم الأحد 29 نوفمبر 2026">Mark Attendance for Sunday, Nov 29, 2026</h2>
+          <div class="progress-row">
+            <span class="t-label-large progress-count">2</span>
+            <div class="progress-bar">
+              <div class="progress-fill" style="flex: 1;"></div>
+              <div class="progress-track-rem" style="flex: 1;"><span class="progress-stop-dot"></span></div>
+            </div>
+            <span class="t-label-large progress-count">4</span>
+          </div>
+        </div>
+        <div class="m3-dialog-body">
+          <div class="attendance-filter-anchor">
+            <div class="attendance-filter-row">
+              <button type="button" class="m3-btn-outlined t-label-large" style="flex:1; justify-content:flex-start;" data-en="1 class selected" data-ar="تم اختيار صف واحد">1 class selected</button>
+              <button type="button" class="m3-icon-btn" aria-label="Show unassigned only"><span class="icon" data-icon="close"></span></button>
+            </div>
+          </div>
+          <div class="attendance-list-wrap">
+            <div class="attendance-list-grid">
+              <div>
+                <div class="m3-list-item is-present">
+                  <span class="icon" data-icon="check" style="color: var(--md-primary);"></span>
+                  <span class="t-body-large attendance-student-name" dir="auto">Ahmed Hassan</span>
+                </div>
+                <hr class="m3-divider">
+              </div>
+              <div>
+                <div class="m3-list-item is-present">
+                  <span class="icon" data-icon="check" style="color: var(--md-primary);"></span>
+                  <span class="t-body-large attendance-student-name" dir="auto">يوسف محمد علي</span>
+                </div>
+                <hr class="m3-divider">
+              </div>
+              <div>
+                <div class="m3-list-item">
+                  <span class="icon" data-icon="close" style="color: var(--md-outline);"></span>
+                  <span class="t-body-large attendance-student-name" dir="auto">Mariam Khaled</span>
+                </div>
+                <hr class="m3-divider">
+              </div>
+              <div>
+                <div class="m3-list-item">
+                  <span class="icon" data-icon="close" style="color: var(--md-outline);"></span>
+                  <span class="t-body-large attendance-student-name" dir="auto">Omar Tarek</span>
+                </div>
+                <hr class="m3-divider">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Close" data-ar="إغلاق">Close</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 2: ATTENDANCE COMPLETE (UNASSIGNED) -->
+      <dialog id="dlg-attendance-complete" class="m3-dialog is-attendance-dialog" closedby="any" aria-labelledby="dlg-att-2">
+        <div class="attendance-dialog-header">
+          <h2 id="dlg-att-2" class="m3-dialog-title is-centered t-title-medium" data-en="Mark Attendance for Wednesday, Nov 18, 2026" data-ar="تسجيل الحضور ليوم الأربعاء 18 نوفمبر 2026">Mark Attendance for Wednesday, Nov 18, 2026</h2>
+          <div class="progress-row">
+            <span class="t-label-large progress-count">3</span>
+            <div class="progress-bar">
+              <div class="progress-fill" style="inline-size: 100%;"></div>
+            </div>
+            <span class="t-label-large progress-count">3</span>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:4px; margin-top:4px;">
+            <span class="icon icon-sm" data-icon="check" style="color: var(--md-tertiary);"></span>
+            <span class="t-label-medium" style="color: var(--md-on-surface-variant);" data-en="Day complete — all present" data-ar="اكتمل اليوم — الكل حاضر">Day complete — all present</span>
+          </div>
+        </div>
+        <div class="m3-dialog-body">
+          <div class="attendance-filter-anchor">
+            <div class="attendance-filter-row">
+              <button type="button" class="m3-btn-outlined t-label-large" style="flex:1; justify-content:flex-start;" data-en="Unassigned only" data-ar="غير المسجلين فقط">Unassigned only</button>
+            </div>
+          </div>
+          <div class="attendance-status-slot">
+            <p class="t-label-small" style="margin:0; color:var(--md-on-surface-variant);" data-en="Showing unassigned students — select a class to see its students." data-ar="يتم عرض الطلاب غير المسجلين — حدد صفاً لعرض طلابه.">Showing unassigned students — select a class to see its students.</p>
+          </div>
+          <div class="attendance-list-wrap">
+            <div class="attendance-list-grid">
+              <div><div class="m3-list-item is-present"><span class="icon" data-icon="check" style="color: var(--md-primary);"></span><span class="t-body-large attendance-student-name" dir="auto">سارة إبراهيم</span></div><hr class="m3-divider"></div>
+              <div><div class="m3-list-item is-present"><span class="icon" data-icon="check" style="color: var(--md-primary);"></span><span class="t-body-large attendance-student-name" dir="auto">Nourhan Adel</span></div><hr class="m3-divider"></div>
+              <div><div class="m3-list-item is-present"><span class="icon" data-icon="check" style="color: var(--md-primary);"></span><span class="t-body-large attendance-student-name" dir="auto">Kareem Mahmoud</span></div><hr class="m3-divider"></div>
+            </div>
+          </div>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Close" data-ar="إغلاق">Close</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 3: ATTENDANCE EMPTY -->
+      <dialog id="dlg-attendance-empty" class="m3-dialog is-attendance-dialog" closedby="any" aria-labelledby="dlg-att-empty">
+        <div class="attendance-dialog-header">
+          <h2 id="dlg-att-empty" class="m3-dialog-title is-centered t-title-medium" data-en="Mark Attendance for Sunday, Nov 29, 2026" data-ar="تسجيل الحضور ليوم الأحد 29 نوفمبر 2026">Mark Attendance for Sunday, Nov 29, 2026</h2>
+          <div class="progress-row">
+            <span class="t-label-large progress-count">0</span>
+            <div class="progress-bar">
+              <div class="progress-track-rem"><span class="progress-stop-dot"></span></div>
+            </div>
+            <span class="t-label-large progress-count">0</span>
+          </div>
+        </div>
+        <div class="m3-dialog-body">
+          <div class="attendance-filter-anchor">
+            <div class="attendance-filter-row">
+              <button type="button" class="m3-btn-outlined t-label-large" style="flex:1; justify-content:flex-start;" disabled data-en="No classes yet" data-ar="لا توجد صفوف بعد">No classes yet</button>
+            </div>
+          </div>
+          <p class="t-body-medium attendance-empty-text" data-en="No students available to mark attendance." data-ar="لا يوجد طلاب لتسجيل الحضور.">No students available to mark attendance.</p>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Close" data-ar="إغلاق">Close</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 4: FUTURE DATE DISABLED -->
+      <dialog id="dlg-attendance-future" class="m3-dialog is-attendance-dialog" closedby="any" aria-labelledby="dlg-att-3">
+        <div class="attendance-dialog-header">
+          <h2 id="dlg-att-3" class="m3-dialog-title is-centered t-title-medium" data-en="Mark Attendance for Monday, Nov 30, 2026" data-ar="تسجيل الحضور ليوم الإثنين 30 نوفمبر 2026">Mark Attendance for Monday, Nov 30, 2026</h2>
+          <div class="progress-row">
+            <span class="t-label-large progress-count">0</span>
+            <div class="progress-bar">
+              <div class="progress-track-rem"><span class="progress-stop-dot"></span></div>
+            </div>
+            <span class="t-label-large progress-count">4</span>
+          </div>
+        </div>
+        <div class="m3-dialog-body">
+          <div class="attendance-filter-anchor">
+            <div class="attendance-filter-row">
+              <button type="button" class="m3-btn-outlined t-label-large" style="flex:1; justify-content:flex-start;" data-en="1 class selected" data-ar="تم اختيار صف واحد">1 class selected</button>
+              <button type="button" class="m3-icon-btn" aria-label="Show unassigned only"><span class="icon" data-icon="close"></span></button>
+            </div>
+          </div>
+          <div class="attendance-status-slot">
+            <p class="t-body-medium" style="margin:0; color: var(--md-error);" data-en="Future date — marking is disabled." data-ar="تاريخ مستقبلي — التسجيل معطّل.">Future date — marking is disabled.</p>
+          </div>
+          <div class="attendance-list-wrap">
+            <div class="attendance-list-grid">
+              <div><div class="m3-list-item is-disabled"><span class="icon" data-icon="close" style="color: var(--md-outline-variant);"></span><span class="t-body-large attendance-student-name" dir="auto">Ahmed Hassan</span></div><hr class="m3-divider"></div>
+              <div><div class="m3-list-item is-disabled"><span class="icon" data-icon="close" style="color: var(--md-outline-variant);"></span><span class="t-body-large attendance-student-name" dir="auto">يوسف محمد علي</span></div><hr class="m3-divider"></div>
+              <div><div class="m3-list-item is-disabled"><span class="icon" data-icon="close" style="color: var(--md-outline-variant);"></span><span class="t-body-large attendance-student-name" dir="auto">Mariam Khaled</span></div><hr class="m3-divider"></div>
+              <div><div class="m3-list-item is-disabled"><span class="icon" data-icon="close" style="color: var(--md-outline-variant);"></span><span class="t-body-large attendance-student-name" dir="auto">Omar Tarek</span></div><hr class="m3-divider"></div>
+            </div>
+          </div>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Close" data-ar="إغلاق">Close</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 5: ATTENDANCE FILTER DROPDOWN OPEN -->
+      <dialog id="dlg-attendance-dropdown" class="m3-dialog is-attendance-dialog has-open-popup" closedby="any" aria-labelledby="dlg-att-4">
+        <div class="attendance-dialog-header">
+          <h2 id="dlg-att-4" class="m3-dialog-title is-centered t-title-medium" data-en="Mark Attendance for Sunday, Nov 29, 2026" data-ar="تسجيل الحضور ليوم الأحد 29 نوفمبر 2026">Mark Attendance for Sunday, Nov 29, 2026</h2>
+          <div class="progress-row">
+            <span class="t-label-large progress-count">2</span>
+            <div class="progress-bar">
+              <div class="progress-fill" style="flex: 1;"></div>
+              <div class="progress-track-rem" style="flex: 1;"><span class="progress-stop-dot"></span></div>
+            </div>
+            <span class="t-label-large progress-count">4</span>
+          </div>
+        </div>
+        <div class="m3-dialog-body">
+          <div class="attendance-filter-anchor">
+            <div class="attendance-filter-row">
+              <button type="button" class="m3-btn-outlined t-label-large" style="flex:1; justify-content:flex-start;" data-en="1 class selected" data-ar="تم اختيار صف واحد">1 class selected</button>
+              <button type="button" class="m3-icon-btn" aria-label="Show unassigned only"><span class="icon" data-icon="close"></span></button>
+            </div>
+            <div class="m3-dropdown-menu attendance-filter-popup">
+              <div class="m3-dropdown-item"><span class="m3-checkbox is-checked"><span class="icon icon-sm" data-icon="check"></span></span><span class="t-label-large" data-en="Grade 1 - A" data-ar="الصف الأول - أ">Grade 1 - A</span></div>
+              <div class="m3-dropdown-item"><span class="m3-checkbox"></span><span class="t-label-large" data-en="Grade 2 - B" data-ar="الصف الثاني - ب">Grade 2 - B</span></div>
+              <div class="m3-dropdown-item"><span class="m3-checkbox"></span><span class="t-label-large" data-en="Robotics Club" data-ar="نادي الروبوتات">Robotics Club</span></div>
+            </div>
+          </div>
+          <div class="attendance-list-wrap">
+            <div class="attendance-list-grid">
+              <div>
+                <div class="m3-list-item is-present">
+                  <span class="icon" data-icon="check" style="color: var(--md-primary);"></span>
+                  <span class="t-body-large attendance-student-name" dir="auto">Ahmed Hassan</span>
+                </div>
+                <hr class="m3-divider">
+              </div>
+              <div>
+                <div class="m3-list-item is-present">
+                  <span class="icon" data-icon="check" style="color: var(--md-primary);"></span>
+                  <span class="t-body-large attendance-student-name" dir="auto">يوسف محمد علي</span>
+                </div>
+                <hr class="m3-divider">
+              </div>
+              <div>
+                <div class="m3-list-item">
+                  <span class="icon" data-icon="close" style="color: var(--md-outline);"></span>
+                  <span class="t-body-large attendance-student-name" dir="auto">Mariam Khaled</span>
+                </div>
+                <hr class="m3-divider">
+              </div>
+              <div>
+                <div class="m3-list-item">
+                  <span class="icon" data-icon="close" style="color: var(--md-outline);"></span>
+                  <span class="t-body-large attendance-student-name" dir="auto">Omar Tarek</span>
+                </div>
+                <hr class="m3-divider">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Close" data-ar="إغلاق">Close</button>
+        </div>
+      </dialog>
+    </div>
+  </main>
+</body>
+</html>

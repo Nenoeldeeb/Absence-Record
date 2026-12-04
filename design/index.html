@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absence Record — Design System Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="design-toolbar.js" defer></script>
+</head>
+<body>
+  <header class="inspector-header">
+    <div class="inspector-row">
+      <a href="index.html" class="inspector-brand">
+        <span class="inspector-brand-dot" aria-hidden="true"></span>
+        <span data-en="Absence Record · Design System" data-ar="سجل الغياب · نظام التصميم">Absence Record · Design System</span>
+      </a>
+      <nav class="inspector-nav" aria-label="Design pages">
+        <a href="index.html" aria-current="page" data-en="Hub" data-ar="الرئيسية">Hub</a>
+        <a href="students.html" data-en="Students" data-ar="الطلاب">Students</a>
+        <a href="calendar.html" data-en="Calendar" data-ar="التقويم">Calendar</a>
+        <a href="schedule.html" data-en="Schedule" data-ar="الجدول">Schedule</a>
+        <a href="student-detail.html" data-en="Student Detail" data-ar="تفاصيل الطالب">Student Detail</a>
+        <a href="dialogs.html" data-en="All Dialogs" data-ar="جميع النوافذ">All Dialogs</a>
+      </nav>
+      <div class="inspector-controls">
+        <div class="ctrl-group" role="group" aria-label="Theme">
+          <button type="button" class="ctrl-btn" data-ctrl="theme=light" aria-pressed="true">Light</button>
+          <button type="button" class="ctrl-btn" data-ctrl="theme=dark" aria-pressed="false">Dark</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Language">
+          <button type="button" class="ctrl-btn" data-ctrl="lang=en" aria-pressed="true">EN (LTR)</button>
+          <button type="button" class="ctrl-btn" data-ctrl="lang=ar" aria-pressed="false">AR (RTL)</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Font scale">
+          <button type="button" class="ctrl-btn" data-ctrl="scale=1" aria-pressed="true">100% sp</button>
+          <button type="button" class="ctrl-btn" data-ctrl="scale=1.3" aria-pressed="false">130% sp</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-container">
+    <section>
+      <h1 class="t-headline-small" style="margin: 0 0 8px;" data-en="Absence Record — Classroom Wall Calendar" data-ar="سجل الغياب — تقويم الفصل الجداري">Absence Record — Classroom Wall Calendar</h1>
+      <p class="t-body-medium" style="color: var(--inspector-muted); margin: 0 0 12px; max-inline-size: 72ch;" data-en="Faithful HTML/CSS representations of every production Jetpack Compose screen, state, and dialog. All dimensions (dp/sp), Material 3 color roles, RTL/LTR rules, and landscape breakpoints match the Kotlin source." data-ar="تمثيل دقيق بلغة HTML/CSS لجميع شاشات وحالات ونوافذ التطبيق الفعلية. جميع المقاسات والألوان وقواعد الاتجاه تطابق الكود المصدري.">
+        Faithful HTML/CSS representations of every production Jetpack Compose screen, state, and dialog. All dimensions (dp/sp), Material 3 color roles, RTL/LTR rules, and landscape breakpoints match the Kotlin source.
+      </p>
+      <span class="device-spec-badge"
+            data-en='Simulated Devices: Phone 6.5" (407 dpi · 425×943 dp) · Tablet 10.5" (320 dpi · 800×1280 dp)'
+            data-ar="الأجهزة المحاكاة: هاتف 6.5 بوصة (425×943 dp) · جهاز لوحي 10.5 بوصة (800×1280 dp)">
+        Simulated Devices: Phone 6.5" (407 dpi · 425×943 dp) · Tablet 10.5" (320 dpi · 800×1280 dp)
+      </span>
+    </section>
+
+    <section aria-labelledby="screens-heading">
+      <h2 id="screens-heading" class="t-title-medium" style="margin: 0 0 12px;" data-en="Screens &amp; Dialog Catalog" data-ar="الشاشات والنوافذ">Screens &amp; Dialog Catalog</h2>
+      <div class="hub-grid">
+        <a href="students.html" class="hub-card">
+          <strong class="t-title-medium" data-en="1. Students Screen (Pager 0)" data-ar="١. شاشة الطلاب">1. Students Screen (Pager 0)</strong>
+          <span class="t-body-small" style="color: var(--inspector-muted);" data-en="Roster list, Search TopAppBar, Sort &amp; Month panel, Class filter dropdown, Multi-selection header, Empty states, Undo snackbar, and 5 dialogs." data-ar="قائمة الطلاب، شريط البحث، لوحة الترتيب، تصفية الصفوف، التحديد المتعدد، الحالات الفارغة، و٥ نوافذ.">Roster list, Search TopAppBar, Sort &amp; Month panel, Class filter dropdown, Multi-selection header, Empty states, Undo snackbar, and 5 dialogs.</span>
+        </a>
+        <a href="calendar.html" class="hub-card">
+          <strong class="t-title-medium" data-en="2. Calendar Screen (Pager 1 · Hero)" data-ar="٢. شاشة التقويم (الرئيسية)">2. Calendar Screen (Pager 1 · Hero)</strong>
+          <span class="t-body-small" style="color: var(--inspector-muted);" data-en="48dp circular DayCells, Three-Chalk legend, LTR grid lock, 32%/68% landscape split, and AttendanceDialog (1-col portrait / 2-col landscape)." data-ar="خلايا تقويم دائرية، دليل الألوان، تقسيم أفقي، ونافذة تسجيل الحضور.">48dp circular DayCells, Three-Chalk legend, LTR grid lock, 32%/68% landscape split, and AttendanceDialog (1-col portrait / 2-col landscape).</span>
+        </a>
+        <a href="schedule.html" class="hub-card">
+          <strong class="t-title-medium" data-en="3. Schedule Screen (Pager 2)" data-ar="٣. شاشة الجدول الأسبوعي">3. Schedule Screen (Pager 2)</strong>
+          <span class="t-body-small" style="color: var(--inspector-muted);" data-en="Saturday-first WeekdaySelector, expandable HourRows with derived 10-min student slots, Full badge, overflow menu, and Hour/TimePicker/Replan dialogs." data-ar="محدد أيام الأسبوع (يبدأ بالسبت)، الساعات القابلة للتوسيع، ونوافذ إدارة الساعات.">Saturday-first WeekdaySelector, expandable HourRows with derived 10-min student slots, Full badge, overflow menu, and Hour/TimePicker/Replan dialogs.</span>
+        </a>
+        <a href="student-detail.html" class="hub-card">
+          <strong class="t-title-medium" data-en="4. Student Detail Screen" data-ar="٤. شاشة تفاصيل الطالب">4. Student Detail Screen</strong>
+          <span class="t-body-small" style="color: var(--inspector-muted);" data-en="Student header, Attendance tab (month selector + shareable calendar), Schedule tab (Lessons/Busy segmented toggle), and 5 dialogs." data-ar="بيانات الطالب، تبويب الحضور، تبويب الجدول الأسبوعي، و٥ نوافذ.">Student header, Attendance tab (month selector + shareable calendar), Schedule tab (Lessons/Busy segmented toggle), and 5 dialogs.</span>
+        </a>
+        <a href="dialogs.html" class="hub-card">
+          <strong class="t-title-medium" data-en="5. All Dialogs Gallery" data-ar="٥. معرض جميع النوافذ">5. All Dialogs Gallery</strong>
+          <span class="t-body-small" style="color: var(--inspector-muted);" data-en="Side-by-side visual catalog of all 16 dialogs across Students, Calendar, Schedule, Student Detail, and TimePicker." data-ar="عرض شامل لجميع النوافذ الـ ١٦ جنباً إلى جنب أو داخل إطار الهاتف.">Side-by-side visual catalog of all 16 dialogs across Students, Calendar, Schedule, Student Detail, and TimePicker.</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="colors-heading">
+      <h2 id="colors-heading" class="t-title-medium" style="margin: 0 0 12px;" data-en="Color Tokens (Color.kt &amp; Theme.kt)" data-ar="الألوان (The Three-Chalk Rule)">Color Tokens (Color.kt &amp; Theme.kt)</h2>
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: var(--md-primary); color: var(--md-on-primary);">primary / onPrimary</div>
+          <div class="swatch-meta"><strong>Daylight Blue</strong><span>#0062FF · Today &amp; Primary CTA</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: var(--md-primary-container); color: var(--md-on-primary-container);">primaryContainer</div>
+          <div class="swatch-meta"><strong>Blue Chalk / Deep</strong><span>#66A1FF / #003C96 · Selection &amp; FAB</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: var(--md-secondary); color: var(--md-on-secondary);">secondary / onSecondary</div>
+          <div class="swatch-meta"><strong>Amethyst Chalk</strong><span>#6E14EB · Marked Calendar Day</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: var(--md-secondary-container); color: var(--md-on-secondary-container);">secondaryContainer</div>
+          <div class="swatch-meta"><strong>Purple Tonal</strong><span>#AF78F9 / #420C8D · Selected Chip &amp; Full</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: var(--md-tertiary); color: #143300;">tertiary</div>
+          <div class="swatch-meta"><strong>Spring Chalk / Deep</strong><span>#69FF00 / #3B9900 · Present Progress</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);">tertiaryContainer</div>
+          <div class="swatch-meta"><strong>Present Row Wash</strong><span>#A1FF66 / #3B9900 · Present Student</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: var(--md-error); color: var(--md-on-error);">error / onError</div>
+          <div class="swatch-meta"><strong>Roll-Call Red</strong><span>#FF0A00 · Destructive &amp; Warnings</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: var(--md-surface); color: var(--md-on-surface); border-bottom: 1px solid var(--md-outline-variant);">surface / onSurface</div>
+          <div class="swatch-meta"><strong>Warm Paper / Night</strong><span>#F2F2F2 / #1A1A1A · Resting Surface</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="primitives-heading">
+      <h2 id="primitives-heading" class="t-title-medium" style="margin: 0 0 12px;" data-en="Signature Primitives (48dp Touch Floor)" data-ar="العناصر الأساسية">Signature Primitives (48dp Touch Floor)</h2>
+      <div class="m3-card" style="background: var(--md-background); color: var(--md-on-background); border: 1px solid var(--md-outline-variant);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <div style="inline-size: 48px; block-size: 48px;"><div class="day-cell">12</div></div>
+            <div style="inline-size: 48px; block-size: 48px;"><div class="day-cell is-today">14</div></div>
+            <div style="inline-size: 48px; block-size: 48px;"><div class="day-cell is-marked">10</div></div>
+            <div style="inline-size: 48px; block-size: 48px;"><div class="day-cell is-today is-marked">14</div></div>
+          </div>
+          <button type="button" class="m3-btn-filled t-label-large">Filled (40dp)</button>
+          <button type="button" class="m3-btn-outlined t-label-large">Outlined (48dp)</button>
+          <button type="button" class="m3-btn-tonal t-label-large">Tonal (48dp)</button>
+          <button type="button" class="m3-btn-text t-label-large">Text (48dp)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

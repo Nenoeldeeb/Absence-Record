@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule Screen — Absence Record Design</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="design-toolbar.js" defer></script>
+</head>
+<body>
+  <header class="inspector-header">
+    <div class="inspector-row">
+      <a href="index.html" class="inspector-brand">
+        <span class="inspector-brand-dot" aria-hidden="true"></span>
+        <span data-en="Absence Record" data-ar="سجل الغياب">Absence Record</span>
+      </a>
+      <nav class="inspector-nav" aria-label="Design pages">
+        <a href="index.html" data-en="Hub" data-ar="الرئيسية">Hub</a>
+        <a href="students.html" data-en="Students" data-ar="الطلاب">Students</a>
+        <a href="calendar.html" data-en="Calendar" data-ar="التقويم">Calendar</a>
+        <a href="schedule.html" aria-current="page" data-en="Schedule" data-ar="الجدول">Schedule</a>
+        <a href="student-detail.html" data-en="Student Detail" data-ar="تفاصيل الطالب">Student Detail</a>
+        <a href="dialogs.html" data-en="All Dialogs" data-ar="جميع النوافذ">All Dialogs</a>
+      </nav>
+      <div class="inspector-controls">
+        <div class="ctrl-group" role="group" aria-label="Theme">
+          <button type="button" class="ctrl-btn" data-ctrl="theme=light" aria-pressed="true">Light</button>
+          <button type="button" class="ctrl-btn" data-ctrl="theme=dark" aria-pressed="false">Dark</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Language">
+          <button type="button" class="ctrl-btn" data-ctrl="lang=en" aria-pressed="true">EN</button>
+          <button type="button" class="ctrl-btn" data-ctrl="lang=ar" aria-pressed="false">AR</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Device">
+          <button type="button" class="ctrl-btn" data-ctrl="device=phone" aria-pressed="true">Phone</button>
+          <button type="button" class="ctrl-btn" data-ctrl="device=tablet" aria-pressed="false">Tablet</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Orientation">
+          <button type="button" class="ctrl-btn" data-ctrl="orient=portrait" aria-pressed="true">Portrait</button>
+          <button type="button" class="ctrl-btn" data-ctrl="orient=landscape" aria-pressed="false">Landscape</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Font scale">
+          <button type="button" class="ctrl-btn" data-ctrl="scale=1" aria-pressed="true">100%</button>
+          <button type="button" class="ctrl-btn" data-ctrl="scale=1.3" aria-pressed="false">130%</button>
+        </div>
+      </div>
+    </div>
+    <div class="state-bar" role="group" aria-label="Screen states">
+      <span class="state-bar-label">State:</span>
+      <button type="button" class="state-pill is-active" data-switch-state="populated">Populated Day</button>
+      <button type="button" class="state-pill" data-switch-state="overflow">Overflow Menu Open</button>
+      <button type="button" class="state-pill" data-switch-state="empty">Empty Day</button>
+      <button type="button" class="state-pill" data-switch-state="loading">Loading</button>
+      <button type="button" class="state-pill" data-switch-state="error">Error</button>
+      <button type="button" class="state-pill" data-switch-state="snackbar">Deleted Snackbar</button>
+      <span class="state-bar-label" style="margin-inline-start: 8px;">Dialogs:</span>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-hour-add">Add/Edit Hour</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-hour-error">Hour (Midnight Error)</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-time-picker">Time Picker (Clock)</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-time-picker-input">Time Picker (Text)</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-delete-hour">Delete Hour</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-replan">Replan Confirm</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="device-frame" data-device="phone" data-orient="portrait">
+      <div class="status-bar"><span>9:41</span><span>5G · 100%</span></div>
+
+      <!-- STATE 1: POPULATED DAY -->
+      <div class="app-scaffold is-visible" data-state-panel="populated">
+        <div class="weekday-strip">
+          <div class="weekday-chip is-selected"><span class="icon icon-18" data-icon="check"></span><span class="t-label-large" data-en="Sat" data-ar="س">Sat</span></div>
+          <div class="weekday-chip is-today"><span class="t-label-large" data-en="Sun" data-ar="ح">Sun</span><span class="weekday-today-dot"></span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Mon" data-ar="ن">Mon</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Tue" data-ar="ث">Tue</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Wed" data-ar="ر">Wed</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Thu" data-ar="خ">Thu</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Fri" data-ar="ج">Fri</span></div>
+        </div>
+        <div class="schedule-day-header">
+          <div class="t-title-large" data-en="Saturday" data-ar="السبت">Saturday</div>
+          <div class="t-body-medium" style="color: var(--md-on-surface-variant);" data-en="3 hours · 4/11 seats" data-ar="3 ساعات · 4/11 مقاعد">3 hours · 4/11 seats</div>
+        </div>
+        <hr class="m3-divider">
+        <div class="app-body">
+          <!-- Row 1: Expanded HourRow -->
+          <div class="schedule-hour-row">
+            <div class="schedule-hour-top">
+              <div class="schedule-hour-trigger">
+                <div style="flex: 1; min-inline-size: 0;">
+                  <div class="t-title-medium" dir="ltr" data-en="3:00 PM – 3:30 PM" data-ar="3:00 م – 3:30 م">3:00 PM – 3:30 PM</div>
+                  <div class="schedule-hour-meta">
+                    <span class="schedule-hour-length">
+                      <span class="icon icon-sm" data-icon="person"></span>
+                      <span class="t-body-medium" dir="ltr" data-en="30 min · 2/3 seats" data-ar="30 د · 2/3 مقاعد">30 min · 2/3 seats</span>
+                    </span>
+                  </div>
+                </div>
+                <span class="icon" data-icon="expand_more" style="transform: rotate(180deg); color: var(--md-on-surface-variant);"></span>
+              </div>
+              <div class="schedule-hour-actions">
+                <button type="button" class="m3-icon-btn" aria-label="Edit hour"><span class="icon" data-icon="edit"></span></button>
+                <button type="button" class="m3-icon-btn is-error" aria-label="Delete hour"><span class="icon" data-icon="delete"></span></button>
+              </div>
+            </div>
+            <hr class="m3-divider" style="margin-top: 4px;">
+            <div class="schedule-assigned-list">
+              <div class="schedule-student-row">
+                <span class="t-body-large schedule-student-name" dir="auto">Ahmed Hassan</span>
+                <span class="t-body-medium" dir="ltr" style="color: var(--md-on-surface-variant);" data-en="3:00 PM – 3:10 PM" data-ar="3:00 م – 3:10 م">3:00 PM – 3:10 PM</span>
+              </div>
+              <div class="schedule-student-row">
+                <span class="t-body-large schedule-student-name" dir="auto">يوسف محمد علي</span>
+                <span class="t-body-medium" dir="ltr" style="color: var(--md-on-surface-variant);" data-en="3:10 PM – 3:20 PM" data-ar="3:10 م – 3:20 م">3:10 PM – 3:20 PM</span>
+              </div>
+            </div>
+          </div>
+          <hr class="m3-divider">
+
+          <!-- Row 2: Collapsed Full HourRow -->
+          <div class="schedule-hour-row">
+            <div class="schedule-hour-top">
+              <div class="schedule-hour-trigger">
+                <div style="flex: 1; min-inline-size: 0;">
+                  <div class="t-title-medium" dir="ltr" data-en="4:00 PM – 4:20 PM" data-ar="4:00 م – 4:20 م">4:00 PM – 4:20 PM</div>
+                  <div class="schedule-hour-meta">
+                    <span class="schedule-hour-length">
+                      <span class="icon icon-sm" data-icon="person"></span>
+                      <span class="t-body-medium" dir="ltr" data-en="20 min · 2/2 seats" data-ar="20 د · 2/2 مقاعد">20 min · 2/2 seats</span>
+                    </span>
+                    <span class="schedule-full-badge t-label-medium">
+                      <span class="icon icon-sm" data-icon="check"></span>
+                      <span data-en="Full" data-ar="ممتلئ">Full</span>
+                    </span>
+                  </div>
+                </div>
+                <span class="icon" data-icon="expand_more" style="color: var(--md-on-surface-variant);"></span>
+              </div>
+              <button type="button" class="m3-icon-btn schedule-overflow-btn" aria-label="More options"><span class="icon" data-icon="more_vert"></span></button>
+            </div>
+          </div>
+          <hr class="m3-divider">
+
+          <!-- Row 3: Collapsed Empty HourRow -->
+          <div class="schedule-hour-row">
+            <div class="schedule-hour-top">
+              <div class="schedule-hour-trigger">
+                <div style="flex: 1; min-inline-size: 0;">
+                  <div class="t-title-medium" dir="ltr" data-en="6:00 PM – 7:00 PM" data-ar="6:00 م – 7:00 م">6:00 PM – 7:00 PM</div>
+                  <div class="schedule-hour-meta">
+                    <span class="schedule-hour-length">
+                      <span class="icon icon-sm" data-icon="person"></span>
+                      <span class="t-body-medium" dir="ltr" data-en="60 min · 0/6 seats" data-ar="60 د · 0/6 مقاعد">60 min · 0/6 seats</span>
+                    </span>
+                  </div>
+                </div>
+                <span class="icon" data-icon="expand_more" style="color: var(--md-on-surface-variant);"></span>
+              </div>
+              <button type="button" class="m3-icon-btn schedule-overflow-btn" aria-label="More options"><span class="icon" data-icon="more_vert"></span></button>
+            </div>
+          </div>
+          <hr class="m3-divider">
+        </div>
+        <hr class="m3-divider">
+        <div class="schedule-bottom-bar">
+          <button type="button" class="m3-btn-filled is-tall t-label-large" data-en="Add hour" data-ar="أضف ساعة">Add hour</button>
+        </div>
+      </div>
+
+      <!-- STATE 2: OVERFLOW MENU OPEN -->
+      <div class="app-scaffold" data-state-panel="overflow">
+        <div class="weekday-strip">
+          <div class="weekday-chip is-selected"><span class="icon icon-18" data-icon="check"></span><span class="t-label-large" data-en="Sat" data-ar="س">Sat</span></div>
+          <div class="weekday-chip is-today"><span class="t-label-large" data-en="Sun" data-ar="ح">Sun</span><span class="weekday-today-dot"></span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Mon" data-ar="ن">Mon</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Tue" data-ar="ث">Tue</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Wed" data-ar="ر">Wed</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Thu" data-ar="خ">Thu</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Fri" data-ar="ج">Fri</span></div>
+        </div>
+        <div class="schedule-day-header">
+          <div class="t-title-large" data-en="Saturday" data-ar="السبت">Saturday</div>
+          <div class="t-body-medium" style="color: var(--md-on-surface-variant);" data-en="3 hours · 4/11 seats" data-ar="3 ساعات · 4/11 مقاعد">3 hours · 4/11 seats</div>
+        </div>
+        <hr class="m3-divider">
+        <div class="app-body" style="position: relative;">
+          <div class="schedule-hour-row">
+            <div class="schedule-hour-top">
+              <div class="schedule-hour-trigger">
+                <div style="flex: 1; min-inline-size: 0;">
+                  <div class="t-title-medium" dir="ltr" data-en="4:00 PM – 4:20 PM" data-ar="4:00 م – 4:20 م">4:00 PM – 4:20 PM</div>
+                  <div class="schedule-hour-meta">
+                    <span class="schedule-hour-length">
+                      <span class="icon icon-sm" data-icon="person"></span>
+                      <span class="t-body-medium" dir="ltr" data-en="20 min · 2/2 seats" data-ar="20 د · 2/2 مقاعد">20 min · 2/2 seats</span>
+                    </span>
+                    <span class="schedule-full-badge t-label-medium">
+                      <span class="icon icon-sm" data-icon="check"></span>
+                      <span data-en="Full" data-ar="ممتلئ">Full</span>
+                    </span>
+                  </div>
+                </div>
+                <span class="icon" data-icon="expand_more" style="color: var(--md-on-surface-variant);"></span>
+              </div>
+              <button type="button" class="m3-icon-btn schedule-overflow-btn" aria-label="More options"><span class="icon" data-icon="more_vert"></span></button>
+            </div>
+          </div>
+          <div class="m3-dropdown-menu" style="position: absolute; inset-block-start: 48px; inset-inline-end: 16px;">
+            <div class="m3-dropdown-item"><span class="icon" data-icon="edit"></span><span class="t-label-large" data-en="Edit" data-ar="تعديل">Edit</span></div>
+            <div class="m3-dropdown-item"><span class="icon" data-icon="delete" style="color: var(--md-error);"></span><span class="t-label-large" data-en="Delete" data-ar="حذف">Delete</span></div>
+          </div>
+          <hr class="m3-divider">
+          <div class="schedule-hour-row">
+            <div class="schedule-hour-top">
+              <div class="schedule-hour-trigger">
+                <div style="flex: 1; min-inline-size: 0;">
+                  <div class="t-title-medium" dir="ltr" data-en="6:00 PM – 7:00 PM" data-ar="6:00 م – 7:00 م">6:00 PM – 7:00 PM</div>
+                  <div class="schedule-hour-meta">
+                    <span class="schedule-hour-length">
+                      <span class="icon icon-sm" data-icon="person"></span>
+                      <span class="t-body-medium" dir="ltr" data-en="60 min · 0/6 seats" data-ar="60 د · 0/6 مقاعد">60 min · 0/6 seats</span>
+                    </span>
+                  </div>
+                </div>
+                <span class="icon" data-icon="expand_more" style="color: var(--md-on-surface-variant);"></span>
+              </div>
+              <button type="button" class="m3-icon-btn schedule-overflow-btn" aria-label="More options"><span class="icon" data-icon="more_vert"></span></button>
+            </div>
+          </div>
+          <hr class="m3-divider">
+        </div>
+        <hr class="m3-divider">
+        <div class="schedule-bottom-bar">
+          <button type="button" class="m3-btn-filled is-tall t-label-large" data-en="Add hour" data-ar="أضف ساعة">Add hour</button>
+        </div>
+      </div>
+
+      <!-- STATE 3: EMPTY DAY -->
+      <div class="app-scaffold" data-state-panel="empty">
+        <div class="weekday-strip">
+          <div class="weekday-chip is-selected"><span class="icon icon-18" data-icon="check"></span><span class="t-label-large" data-en="Sat" data-ar="س">Sat</span></div>
+          <div class="weekday-chip is-today"><span class="t-label-large" data-en="Sun" data-ar="ح">Sun</span><span class="weekday-today-dot"></span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Mon" data-ar="ن">Mon</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Tue" data-ar="ث">Tue</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Wed" data-ar="ر">Wed</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Thu" data-ar="خ">Thu</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Fri" data-ar="ج">Fri</span></div>
+        </div>
+        <div class="app-body" style="padding: 24px; align-items: center; justify-content: center; gap: 16px; text-align: center;">
+          <p class="t-body-medium" style="color: var(--md-on-surface-variant); margin: 0;" data-en="No lesson hours set for this day yet." data-ar="لم يتم تعيين ساعات دراسية لهذا اليوم بعد.">No lesson hours set for this day yet.</p>
+          <button type="button" class="m3-btn-filled is-tall t-label-large" data-en="Add hour" data-ar="أضف ساعة">Add hour</button>
+        </div>
+      </div>
+
+      <!-- STATE 4: LOADING -->
+      <div class="app-scaffold" data-state-panel="loading">
+        <div class="weekday-strip">
+          <div class="weekday-chip is-selected"><span class="icon icon-18" data-icon="check"></span><span class="t-label-large" data-en="Sat" data-ar="س">Sat</span></div>
+          <div class="weekday-chip is-today"><span class="t-label-large" data-en="Sun" data-ar="ح">Sun</span><span class="weekday-today-dot"></span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Mon" data-ar="ن">Mon</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Tue" data-ar="ث">Tue</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Wed" data-ar="ر">Wed</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Thu" data-ar="خ">Thu</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Fri" data-ar="ج">Fri</span></div>
+        </div>
+        <div class="app-body" style="align-items: center; justify-content: center;">
+          <svg class="m3-circular-progress" viewBox="0 0 40 40" aria-label="Loading hours">
+            <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="68 100" transform="rotate(-110 20 20)"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- STATE 5: ERROR -->
+      <div class="app-scaffold" data-state-panel="error">
+        <div class="weekday-strip">
+          <div class="weekday-chip is-selected"><span class="icon icon-18" data-icon="check"></span><span class="t-label-large" data-en="Sat" data-ar="س">Sat</span></div>
+          <div class="weekday-chip is-today"><span class="t-label-large" data-en="Sun" data-ar="ح">Sun</span><span class="weekday-today-dot"></span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Mon" data-ar="ن">Mon</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Tue" data-ar="ث">Tue</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Wed" data-ar="ر">Wed</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Thu" data-ar="خ">Thu</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Fri" data-ar="ج">Fri</span></div>
+        </div>
+        <div class="app-body" style="padding: 24px; align-items: center; justify-content: center; gap: 12px; text-align: center;">
+          <span class="icon" data-icon="warning" style="inline-size: 32px; block-size: 32px; color: var(--md-error);"></span>
+          <p class="t-body-medium" style="color: var(--md-error); margin: 0;" data-en="Database operation failed." data-ar="فشلت عملية قاعدة البيانات.">Database operation failed.</p>
+          <button type="button" class="m3-btn-filled is-tall t-label-large" data-en="Retry" data-ar="إعادة المحاولة">Retry</button>
+        </div>
+      </div>
+
+      <!-- STATE 6: SNACKBAR -->
+      <div class="app-scaffold" data-state-panel="snackbar">
+        <div class="weekday-strip">
+          <div class="weekday-chip is-selected"><span class="icon icon-18" data-icon="check"></span><span class="t-label-large" data-en="Sat" data-ar="س">Sat</span></div>
+          <div class="weekday-chip is-today"><span class="t-label-large" data-en="Sun" data-ar="ح">Sun</span><span class="weekday-today-dot"></span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Mon" data-ar="ن">Mon</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Tue" data-ar="ث">Tue</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Wed" data-ar="ر">Wed</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Thu" data-ar="خ">Thu</span></div>
+          <div class="weekday-chip"><span class="t-label-large" data-en="Fri" data-ar="ج">Fri</span></div>
+        </div>
+        <div class="schedule-day-header">
+          <div class="t-title-large" data-en="Saturday" data-ar="السبت">Saturday</div>
+          <div class="t-body-medium" style="color: var(--md-on-surface-variant);" data-en="2 hours · 2/8 seats" data-ar="ساعتان · 2/8 مقاعد">2 hours · 2/8 seats</div>
+        </div>
+        <hr class="m3-divider">
+        <div class="app-body">
+          <div class="schedule-hour-row">
+            <div class="schedule-hour-top">
+              <div class="schedule-hour-trigger">
+                <div style="flex: 1; min-inline-size: 0;">
+                  <div class="t-title-medium" dir="ltr" data-en="4:00 PM – 4:20 PM" data-ar="4:00 م – 4:20 م">4:00 PM – 4:20 PM</div>
+                  <div class="schedule-hour-meta">
+                    <span class="schedule-hour-length">
+                      <span class="icon icon-sm" data-icon="person"></span>
+                      <span class="t-body-medium" dir="ltr" data-en="20 min · 2/2 seats" data-ar="20 د · 2/2 مقاعد">20 min · 2/2 seats</span>
+                    </span>
+                    <span class="schedule-full-badge t-label-medium">
+                      <span class="icon icon-sm" data-icon="check"></span>
+                      <span data-en="Full" data-ar="ممتلئ">Full</span>
+                    </span>
+                  </div>
+                </div>
+                <span class="icon" data-icon="expand_more" style="color: var(--md-on-surface-variant);"></span>
+              </div>
+              <button type="button" class="m3-icon-btn schedule-overflow-btn" aria-label="More options"><span class="icon" data-icon="more_vert"></span></button>
+            </div>
+          </div>
+          <hr class="m3-divider">
+          <div class="schedule-hour-row">
+            <div class="schedule-hour-top">
+              <div class="schedule-hour-trigger">
+                <div style="flex: 1; min-inline-size: 0;">
+                  <div class="t-title-medium" dir="ltr" data-en="6:00 PM – 7:00 PM" data-ar="6:00 م – 7:00 م">6:00 PM – 7:00 PM</div>
+                  <div class="schedule-hour-meta">
+                    <span class="schedule-hour-length">
+                      <span class="icon icon-sm" data-icon="person"></span>
+                      <span class="t-body-medium" dir="ltr" data-en="60 min · 0/6 seats" data-ar="60 د · 0/6 مقاعد">60 min · 0/6 seats</span>
+                    </span>
+                  </div>
+                </div>
+                <span class="icon" data-icon="expand_more" style="color: var(--md-on-surface-variant);"></span>
+              </div>
+              <button type="button" class="m3-icon-btn schedule-overflow-btn" aria-label="More options"><span class="icon" data-icon="more_vert"></span></button>
+            </div>
+          </div>
+          <hr class="m3-divider">
+        </div>
+        <hr class="m3-divider">
+        <div class="schedule-bottom-bar">
+          <button type="button" class="m3-btn-filled is-tall t-label-large" data-en="Add hour" data-ar="أضف ساعة">Add hour</button>
+        </div>
+        <div class="m3-snackbar" role="status">
+          <span class="m3-snackbar-text t-body-medium" data-en="Lesson hour deleted" data-ar="تم حذف الساعة الدراسية">Lesson hour deleted</span>
+          <button type="button" class="m3-snackbar-action t-label-large" data-en="Undo" data-ar="تراجع">Undo</button>
+        </div>
+      </div>
+
+      <div class="nav-gesture-bar"><div class="nav-gesture-pill"></div></div>
+
+      <!-- DIALOG 1: HOUR DIALOG (ADD) -->
+      <dialog id="dlg-hour-add" class="m3-dialog is-schedule-dialog" closedby="any" aria-labelledby="dlg-hr-1">
+        <h2 id="dlg-hr-1" class="m3-dialog-title t-headline-small" data-en="Add lesson hour" data-ar="أضف ساعة درس">Add lesson hour</h2>
+        <div class="m3-dialog-body">
+          <div class="m3-start-time-field">
+            <div style="flex: 1; min-inline-size: 0;">
+              <div class="t-label-medium" style="color: var(--md-on-surface-variant);" data-en="Start time" data-ar="وقت البدء">Start time</div>
+              <div class="t-body-large" style="color: var(--md-on-surface);" data-en="3:00 PM" data-ar="3:00 م">3:00 PM</div>
+            </div>
+            <span class="icon" data-icon="schedule" style="color: var(--md-on-surface-variant);"></span>
+          </div>
+          <div class="t-body-medium" style="color: var(--md-on-surface-variant); margin-top: 12px;" data-en="Ends at 4:00 PM" data-ar="ينتهي في 4:00 م">Ends at 4:00 PM</div>
+          <div style="margin-top: 12px;">
+            <div class="t-label-large" style="color: var(--md-on-surface);" data-en="Lesson length" data-ar="مدة الحصة">Lesson length</div>
+            <div class="t-title-medium" style="color: var(--md-on-surface);" data-en="60 min" data-ar="60 د">60 min</div>
+            <div class="t-body-medium" style="color: var(--md-on-surface-variant);" data-en="Up to 6 students" data-ar="حتى 6 طالب">Up to 6 students</div>
+            <div class="m3-slider-expressive" aria-hidden="true">
+              <div class="m3-slider-seg-active" style="flex: 5;">
+                <span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span>
+              </div>
+              <div class="m3-slider-handle"></div>
+              <div class="m3-slider-seg-inactive" style="flex: 6;">
+                <span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Save" data-ar="حفظ">Save</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 2: HOUR DIALOG MIDNIGHT ERROR -->
+      <dialog id="dlg-hour-error" class="m3-dialog is-schedule-dialog" closedby="any" aria-labelledby="dlg-hr-2">
+        <h2 id="dlg-hr-2" class="m3-dialog-title t-headline-small" data-en="Edit lesson hour" data-ar="تعديل ساعة الدرس">Edit lesson hour</h2>
+        <div class="m3-dialog-body">
+          <div class="m3-start-time-field is-error">
+            <div style="flex: 1; min-inline-size: 0;">
+              <div class="t-label-medium" style="color: var(--md-on-surface-variant);" data-en="Start time" data-ar="وقت البدء">Start time</div>
+              <div class="t-body-large" style="color: var(--md-on-surface);" data-en="11:30 PM" data-ar="11:30 م">11:30 PM</div>
+            </div>
+            <span class="icon" data-icon="schedule" style="color: var(--md-on-surface-variant);"></span>
+          </div>
+          <div class="t-body-medium" style="color: var(--md-error); margin-top: 12px;" data-en="Lesson ends after midnight." data-ar="ينتهي الدرس بعد منتصف الليل.">Lesson ends after midnight.</div>
+          <div style="margin-top: 12px;">
+            <div class="t-label-large" style="color: var(--md-on-surface);" data-en="Lesson length" data-ar="مدة الحصة">Lesson length</div>
+            <div class="t-title-medium" style="color: var(--md-on-surface);" data-en="60 min" data-ar="60 د">60 min</div>
+            <div class="t-body-medium" style="color: var(--md-on-surface-variant);" data-en="Up to 6 students" data-ar="حتى 6 طالب">Up to 6 students</div>
+            <div class="m3-slider-expressive" aria-hidden="true">
+              <div class="m3-slider-seg-active" style="flex: 5;">
+                <span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span>
+              </div>
+              <div class="m3-slider-handle"></div>
+              <div class="m3-slider-seg-inactive" style="flex: 6;">
+                <span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span><span class="m3-slider-tick"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+          <button type="button" class="m3-btn-text t-label-large" disabled data-en="Save" data-ar="حفظ">Save</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 3A: TIME PICKER (CLOCK DIAL) -->
+      <dialog id="dlg-time-picker" class="m3-dialog m3-time-picker-dialog" closedby="any" aria-labelledby="dlg-tp-1">
+        <h2 id="dlg-tp-1" class="m3-dialog-title t-label-medium" style="color: var(--md-on-surface-variant);" data-en="Select Time" data-ar="اختيار الوقت">Select Time</h2>
+        <div class="m3-dialog-body" style="align-items: center;">
+          <div class="tp-layout">
+            <div class="tp-selector">
+              <div class="tp-digits">
+                <div class="tp-tile is-active">03</div>
+                <span class="tp-colon">:</span>
+                <div class="tp-tile">00</div>
+              </div>
+              <div class="tp-period-pills">
+                <span class="tp-period-pill" data-en="AM" data-ar="ص">AM</span>
+                <span class="tp-period-pill is-selected" data-en="PM" data-ar="م">PM</span>
+              </div>
+            </div>
+            <div class="tp-clock-face">
+              <div class="tp-clock-center"></div>
+              <div class="tp-clock-hand"></div>
+              <div class="tp-clock-selected t-body-large">3</div>
+              <span class="tp-clock-num t-body-large" style="left: 50%; top: calc(50% - 100px);">12</span>
+              <span class="tp-clock-num t-body-large" style="left: calc(50% + 50px); top: calc(50% - 86.6px);">1</span>
+              <span class="tp-clock-num t-body-large" style="left: calc(50% + 86.6px); top: calc(50% - 50px);">2</span>
+              <span class="tp-clock-num t-body-large" style="left: calc(50% + 86.6px); top: calc(50% + 50px);">4</span>
+              <span class="tp-clock-num t-body-large" style="left: calc(50% + 50px); top: calc(50% + 86.6px);">5</span>
+              <span class="tp-clock-num t-body-large" style="left: 50%; top: calc(50% + 100px);">6</span>
+              <span class="tp-clock-num t-body-large" style="left: calc(50% - 50px); top: calc(50% + 86.6px);">7</span>
+              <span class="tp-clock-num t-body-large" style="left: calc(50% - 86.6px); top: calc(50% + 50px);">8</span>
+              <span class="tp-clock-num t-body-large" style="left: calc(50% - 100px); top: 50%;">9</span>
+              <span class="tp-clock-num t-body-large" style="left: calc(50% - 86.6px); top: calc(50% - 50px);">10</span>
+              <span class="tp-clock-num t-body-large" style="left: calc(50% - 50px); top: calc(50% - 86.6px);">11</span>
+            </div>
+          </div>
+        </div>
+        <div class="m3-dialog-actions" style="justify-content: space-between;">
+          <button type="button" class="m3-icon-btn" style="color: var(--md-on-surface);" data-switch-dialog="dlg-time-picker-input" aria-label="Switch to text input"><span class="icon" data-icon="keyboard"></span></button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+            <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Set" data-ar="تعيين">Set</button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 3B: TIME PICKER (TEXT / TIME INPUT) -->
+      <dialog id="dlg-time-picker-input" class="m3-dialog m3-time-picker-dialog" closedby="any" aria-labelledby="dlg-tp-2">
+        <h2 id="dlg-tp-2" class="m3-dialog-title t-label-medium" style="color: var(--md-on-surface-variant);" data-en="Enter time" data-ar="أدخل الوقت">Enter time</h2>
+        <div class="m3-dialog-body" style="align-items: center;">
+          <div class="time-input-row" style="align-items: flex-start;">
+            <div class="time-input-col">
+              <input type="text" class="time-input-field is-active" value="03" aria-label="Hour">
+              <span class="t-body-small" style="color: var(--md-on-surface-variant);" data-en="Hour" data-ar="ساعة">Hour</span>
+            </div>
+            <span class="time-input-sep">:</span>
+            <div class="time-input-col">
+              <input type="text" class="time-input-field" value="00" aria-label="Minute">
+              <span class="t-body-small" style="color: var(--md-on-surface-variant);" data-en="Minute" data-ar="دقيقة">Minute</span>
+            </div>
+            <div class="tp-period-pills" style="margin-inline-start: 4px;">
+              <span class="tp-period-pill" data-en="AM" data-ar="ص">AM</span>
+              <span class="tp-period-pill is-selected" data-en="PM" data-ar="م">PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="m3-dialog-actions" style="justify-content: space-between;">
+          <button type="button" class="m3-icon-btn" style="color: var(--md-on-surface);" data-switch-dialog="dlg-time-picker" aria-label="Switch to clock picker"><span class="icon" data-icon="schedule"></span></button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+            <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Set" data-ar="تعيين">Set</button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 4: DELETE HOUR CONFIRM -->
+      <dialog id="dlg-delete-hour" class="m3-dialog is-schedule-dialog" closedby="any" aria-labelledby="dlg-del-hr">
+        <div class="m3-dialog-icon"><span class="icon" data-icon="warning"></span></div>
+        <h2 id="dlg-del-hr" class="m3-dialog-title is-centered t-headline-small" data-en="Delete the 3:00 PM hour?" data-ar="حذف ساعة 3:00 م؟">Delete the 3:00 PM hour?</h2>
+        <div class="m3-dialog-body">
+          <p class="t-body-medium" style="margin: 0;" data-en="This will remove this hour and unassign 2 students (Ahmed Hassan, يوسف محمد علي). You can undo right after from the snackbar." data-ar="سيؤدي هذا إلى إزالة هذه الساعة وإلغاء تسجيل طالبين (Ahmed Hassan, يوسف محمد علي). يمكنك التراجع مباشرة من شريط الإشعار.">This will remove this hour and unassign 2 students (Ahmed Hassan, يوسف محمد علي). You can undo right after from the snackbar.</p>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+          <button type="button" class="m3-btn-text is-error t-label-large" onclick="this.closest('dialog').close()" data-en="Delete" data-ar="حذف">Delete</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 5: REPLAN CONFIRM -->
+      <dialog id="dlg-replan" class="m3-dialog is-schedule-dialog" closedby="any" aria-labelledby="dlg-replan-title">
+        <h2 id="dlg-replan-title" class="m3-dialog-title t-headline-small" data-en="This change affects assigned students" data-ar="هذا التغيير يؤثر على الطلاب المسندين">This change affects assigned students</h2>
+        <div class="m3-dialog-body">
+          <p class="t-body-medium" style="margin: 0;" data-en="These 1 students would be removed:" data-ar="سيُزال هؤلاء الطلاب (1):">These 1 students would be removed:</p>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Keep as it is" data-ar="الإبقاء كما هو">Keep as it is</button>
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Apply change" data-ar="تطبيق التغيير">Apply change</button>
+        </div>
+      </dialog>
+    </div>
+  </main>
+</body>
+</html>
