@@ -154,7 +154,7 @@ Requires a local `signing.properties` (see [Building](#building)).
 ./gradlew check             # All checks (ktlint + lint + tests)
 ```
 
-> **Important**: `ktlintFormat` runs automatically before every build. Always run `./gradlew check` before committing to catch any issues.
+> **Important**: `ktlintFormat` does NOT run automatically with builds; run it before committing. Always run `./gradlew check` before committing to catch any issues.
 
 > **No CI**: this repository has no automated pipeline. Every gate above is run
 > locally and manually, so nothing will catch a violation for you.

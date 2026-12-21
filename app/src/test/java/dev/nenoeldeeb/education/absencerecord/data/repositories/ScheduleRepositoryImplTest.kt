@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
 
 class ScheduleRepositoryImplTest {
     private val scheduleDao: ScheduleDao = mockk()
-    private val repository = ScheduleRepositoryImpl(scheduleDao)
+    private val repository = ScheduleRepositoryImpl(scheduleDao, ImmediateDispatcherProvider())
 
     @Test
     fun `insertHour delegates to dao and returns id`() =

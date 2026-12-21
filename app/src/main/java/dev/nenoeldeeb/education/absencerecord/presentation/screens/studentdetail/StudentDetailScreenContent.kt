@@ -25,7 +25,7 @@ import dev.nenoeldeeb.education.absencerecord.presentation.utils.UiText
 /**
  * Stateless content: renders the given state and dispatches events. All
  * state-driven snackbars and the share intent live here; VM-initiated one-off
- * navigation ([StudentDetailUiEffect]) stays in the Screen, which owns the
+ * navigation ([StudentDetailScreenUiEffect]) stays in the Screen, which owns the
  * ViewModel.
  */
 @Composable

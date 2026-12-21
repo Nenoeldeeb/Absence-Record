@@ -18,7 +18,7 @@ import kotlin.test.assertTrue
 
 class ScheduleRepositoryImplObserveTest {
     private val scheduleDao: ScheduleDao = mockk()
-    private val repository = ScheduleRepositoryImpl(scheduleDao)
+    private val repository = ScheduleRepositoryImpl(scheduleDao, ImmediateDispatcherProvider())
 
     @Test
     fun `observeHours maps entities on success`() =

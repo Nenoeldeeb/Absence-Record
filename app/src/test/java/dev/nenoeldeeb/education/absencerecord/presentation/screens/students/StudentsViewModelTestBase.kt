@@ -75,6 +75,9 @@ open class StudentsViewModelTestBase {
         getAvailableMonthsUseCase = mockk(relaxed = true)
         every { attendanceUseCases.getAvailableMonthsUseCase } returns getAvailableMonthsUseCase
         every { getAvailableMonthsUseCase() } returns flowOf(Result.success(emptyList()))
+        // Deletion builds an undo backup, which reads each student's attendance dates.
+        every { attendanceUseCases.getStudentAttendanceDatesUseCase(any()) } returns
+            flowOf(Result.success(emptyList()))
     }
 
     protected fun createViewModel(classFilterRepository: ClassFilterRepository = mockk(relaxed = true)) {

@@ -25,13 +25,8 @@ class UndoDeleteStudentsDelegate(
     suspend fun buildBackup(students: List<Student>): List<DeletedStudentBackup> {
         return students.map { student ->
             val dates =
-                try {
-                    val result =
-                        attendanceUseCases.getStudentAttendanceDatesUseCase(student.id).first()
-                    result.getOrElse { emptyList() }
-                } catch (_: Exception) {
-                    emptyList()
-                }
+                attendanceUseCases.getStudentAttendanceDatesUseCase(student.id).first()
+                    .getOrElse { emptyList() }
             DeletedStudentBackup(student = student, attendanceDates = dates)
         }
     }

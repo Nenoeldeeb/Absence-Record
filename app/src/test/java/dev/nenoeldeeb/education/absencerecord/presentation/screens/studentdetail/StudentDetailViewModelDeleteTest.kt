@@ -86,7 +86,7 @@ class StudentDetailViewModelDeleteTest : StudentDetailViewModelTestBase() {
                     )
             )
 
-            val effects = mutableListOf<StudentDetailUiEffect>()
+            val effects = mutableListOf<StudentDetailScreenUiEffect>()
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 viewModel.uiEffect.collect { effects.add(it) }
             }
@@ -113,7 +113,7 @@ class StudentDetailViewModelDeleteTest : StudentDetailViewModelTestBase() {
             coEvery { deleteStudentsUseCase(any()) } returns Result.failure(StudentError.Database)
             setUpWith()
 
-            val effects = mutableListOf<StudentDetailUiEffect>()
+            val effects = mutableListOf<StudentDetailScreenUiEffect>()
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 viewModel.uiEffect.collect { effects.add(it) }
             }
@@ -153,7 +153,7 @@ class StudentDetailViewModelDeleteTest : StudentDetailViewModelTestBase() {
                 hours = listOf(hourAt())
             )
 
-            val effects = mutableListOf<StudentDetailUiEffect>()
+            val effects = mutableListOf<StudentDetailScreenUiEffect>()
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 viewModel.uiEffect.collect { effects.add(it) }
             }
@@ -171,7 +171,7 @@ class StudentDetailViewModelDeleteTest : StudentDetailViewModelTestBase() {
             }
             assertNull(viewModel.uiState.value.deletedStudentBackup)
             assertEquals(
-                listOf<StudentDetailUiEffect>(StudentDetailUiEffect.NavigateBack),
+                listOf<StudentDetailScreenUiEffect>(StudentDetailScreenUiEffect.NavigateBack),
                 effects
             )
         }
@@ -201,7 +201,7 @@ class StudentDetailViewModelDeleteTest : StudentDetailViewModelTestBase() {
             coEvery { deleteStudentsUseCase(any()) } returns Result.success(Unit)
             setUpWith()
 
-            val effects = mutableListOf<StudentDetailUiEffect>()
+            val effects = mutableListOf<StudentDetailScreenUiEffect>()
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 viewModel.uiEffect.collect { effects.add(it) }
             }
@@ -213,7 +213,7 @@ class StudentDetailViewModelDeleteTest : StudentDetailViewModelTestBase() {
 
             assertNull(viewModel.uiState.value.deletedStudentBackup)
             assertEquals(
-                listOf<StudentDetailUiEffect>(StudentDetailUiEffect.NavigateBack),
+                listOf<StudentDetailScreenUiEffect>(StudentDetailScreenUiEffect.NavigateBack),
                 effects
             )
         }

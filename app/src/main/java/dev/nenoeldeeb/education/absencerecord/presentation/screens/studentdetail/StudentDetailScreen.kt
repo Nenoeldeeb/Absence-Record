@@ -34,7 +34,7 @@ fun StudentDetailScreen(
     LaunchedEffect(viewModel.uiEffect) {
         viewModel.uiEffect.collect { effect ->
             when (effect) {
-                is StudentDetailUiEffect.NavigateBack -> onNavigateBack()
+                is StudentDetailScreenUiEffect.NavigateBack -> onNavigateBack()
             }
         }
     }

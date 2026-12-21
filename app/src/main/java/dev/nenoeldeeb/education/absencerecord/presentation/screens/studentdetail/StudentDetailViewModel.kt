@@ -38,8 +38,8 @@ class StudentDetailViewModel(
     private val _uiState = MutableStateFlow(StudentDetailScreenState())
     val uiState: StateFlow<StudentDetailScreenState> = _uiState.asStateFlow()
 
-    private val _uiEffect = MutableSharedFlow<StudentDetailUiEffect>()
-    val uiEffect: SharedFlow<StudentDetailUiEffect> = _uiEffect.asSharedFlow()
+    private val _uiEffect = MutableSharedFlow<StudentDetailScreenUiEffect>()
+    val uiEffect: SharedFlow<StudentDetailScreenUiEffect> = _uiEffect.asSharedFlow()
 
     private val studentScheduleDelegate =
         StudentScheduleDelegate(
@@ -60,7 +60,7 @@ class StudentDetailViewModel(
             scheduleUseCases = scheduleUseCases,
             scope = viewModelScope,
             updateState = { _uiState.update(it) },
-            emitNavigateBack = { _uiEffect.emit(StudentDetailUiEffect.NavigateBack) }
+            emitNavigateBack = { _uiEffect.emit(StudentDetailScreenUiEffect.NavigateBack) }
         )
 
     private val reportDelegate =

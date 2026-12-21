@@ -27,7 +27,7 @@ import kotlin.test.assertTrue
  */
 class ScheduleRepositoryDerivedOrderTest {
     private val scheduleDao: ScheduleDao = mockk()
-    private val repository = ScheduleRepositoryImpl(scheduleDao)
+    private val repository = ScheduleRepositoryImpl(scheduleDao, ImmediateDispatcherProvider())
 
     private fun stub(
         hours: List<AvailableLessonHourEntity> = listOf(hour()),
