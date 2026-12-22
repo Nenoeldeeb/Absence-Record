@@ -18,6 +18,18 @@ Absence Record is a comprehensive Android application designed to streamline stu
 - **Comprehensive Reporting**: Per-student attendance reports are generated from the Student Detail screen — filter by month and share a calendar image of the month's attendance. The old standalone Reports page has been retired; pager navigation is now exactly three pages (Students ↔ Calendar ↔ Schedule).
 - **Data Import/Export**: Robust data management capabilities allowing users to export database records for backup purposes and import them to restore data or migrate between devices. Support for JSON format ensures compatibility. The current backup format is **version 3**, which writes each block's `durationMinutes`; version 2 files (carrying a student count) still import and are converted on the way in, while older or newer versions are refused with a message and nothing written. Import is bounded on two fronts — documented record caps (students, blocks, assignments, attendance dates per student), and a 32 MB file-size check applied **before** the file is decoded, so an implausibly large file is refused rather than loaded. Entries that are malformed, ambiguous or past a cap are skipped and counted, never guessed at, and the summary says how many.
 
+## Screenshots
+
+| Students & Class Filter | Attendance Calendar | Daily Attendance Dialog |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/students-list.png" alt="Students screen showing roster with multi-select class filter" width="260"> | <img src="docs/screenshots/calendar-view.png" alt="Calendar screen showing marked attendance dates and legend" width="260"> | <img src="docs/screenshots/attendance-dialog.png" alt="Daily attendance dialog with live presence progress and class filter" width="260"> |
+| *Manage students, filter by classes, search, and sort the roster.* | *Track attendance days across the month with shared class filtering.* | *Toggle student attendance for any date with live count progress.* |
+
+| Weekly Lesson Schedule | Student Detail & Report | Student Weekly Schedule |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/schedule-plan.png" alt="Schedule screen showing expanded lesson block with derived 10-minute student slots" width="260"> | <img src="docs/screenshots/student-detail-attendance.png" alt="Student detail screen showing monthly attendance calendar and share report action" width="260"> | <img src="docs/screenshots/student-detail-schedule.png" alt="Student detail schedule tab showing assigned lesson slot and busy commitments" width="260"> |
+| *Plan weekly lesson blocks and view students in derived running order.* | *Inspect per-student monthly attendance and share visual reports.* | *Assign weekly lessons and manage per-student busy commitments.* |
+
 ## Tech Stack
 
 This project leverages the latest tools and libraries in the Android ecosystem to ensure performance, maintainability, and scalability.
