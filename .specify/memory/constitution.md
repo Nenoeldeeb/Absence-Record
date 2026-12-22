@@ -161,7 +161,6 @@ Single Gradle module (`:app`). All Kotlin lives under
 | `presentation/screens/<feature>/components/` | Feature-private composables |
 | `presentation/screens/<feature>/dialogs/` | Feature-private dialogs |
 | `presentation/screens/<feature>/delegates/` | ViewModel behaviour extraction (see below) |
-| `presentation/screens/<feature>/handlers/` | Event/intent handling helpers |
 | `presentation/screens/components/` | Cross-feature shared composables (e.g. `ClassCheckboxFilter`) |
 | `presentation/theme/`, `presentation/utils/` | Theme, `UiText`, formatters |
 
@@ -206,8 +205,7 @@ preferred over letting a ViewModel grow.
 ## Development Quality Gates
 
 - **Code Style Compliance**: Run `./gradlew ktlintFormat` to keep formatting
-  aligned with the style guide. This also runs automatically as a `preBuild`
-  dependency.
+  aligned with the style guide. Builds do NOT auto-format.
 - **Max Line Count**: Every source file (including test files) MUST NOT exceed
   300 lines. Break large files into smaller, focused units before submitting
   any pull request.

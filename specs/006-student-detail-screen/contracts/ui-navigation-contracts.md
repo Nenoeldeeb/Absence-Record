@@ -22,7 +22,7 @@
 
 - State: `var backStack by rememberSaveable { mutableStateOf(listOf<AppDestination>(AppDestination.MainPager)) }`.
 - System back (button/gesture): `BackHandler(enabled = backStack.size > 1) { backStack = backStack.dropLast(1) }`.
-- Pop also triggers UI effect `StudentDetailUiEffect.NavigateBack` path (delete-confirm) so the deletion screen pops itself.
+- Pop also triggers UI effect `StudentDetailScreenUiEffect.NavigateBack` path (delete-confirm) so the deletion screen pops itself.
 - Transitions (`AnimatedContent`): push = `slideInHorizontally { it } + fadeIn()` vs `slideOutHorizontally { -it / 3 } + fadeOut()`; pop = reversed direction.
 - Dialog precedence: modal dialogs intercept back before `BackHandler` at the host level.
 
@@ -58,4 +58,4 @@
   - Available classes via `GetAllClassesUseCase`.
 - **Exposed Outputs**:
   - `uiState: StateFlow<StudentDetailScreenState>`
-  - `uiEffect: SharedFlow<StudentDetailUiEffect>`
+  - `uiEffect: SharedFlow<StudentDetailScreenUiEffect>`

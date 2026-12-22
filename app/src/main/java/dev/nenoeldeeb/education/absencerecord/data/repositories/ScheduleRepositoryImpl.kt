@@ -14,7 +14,7 @@ import dev.nenoeldeeb.education.absencerecord.domain.models.StudentError
 import dev.nenoeldeeb.education.absencerecord.domain.models.StudentLessonEntry
 import dev.nenoeldeeb.education.absencerecord.domain.models.StudentScheduleView
 import dev.nenoeldeeb.education.absencerecord.domain.repositories.ScheduleRepository
-import kotlinx.coroutines.Dispatchers
+import dev.nenoeldeeb.education.absencerecord.domain.services.DispatcherProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
@@ -24,7 +24,8 @@ import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.isoDayNumber
 
 class ScheduleRepositoryImpl(
-    private val scheduleDao: ScheduleDao
+    private val scheduleDao: ScheduleDao,
+    private val dispatcherProvider: DispatcherProvider
 ) : ScheduleRepository {
     override fun observeHours(): Flow<Result<List<AvailableLessonHour>>> =
         scheduleDao.observeHours()
@@ -49,7 +50,7 @@ class ScheduleRepositoryImpl(
                     names = nameRows
                 ).planAllHours()
             )
-        }.flowOn(Dispatchers.Default).catch { emit(Result.failure(StudentError.Database)) }
+        }.flowOn(dispatcherProvider.default).catch { emit(Result.failure(StudentError.Database)) }
 
     override fun observeAssignments(): Flow<Result<List<LessonAssignment>>> =
         scheduleDao.observeAssignments()
@@ -102,7 +103,7 @@ class ScheduleRepositoryImpl(
                     busy = busyEntities.map { it.toBusyAppointment() }
                 )
             )
-        }.flowOn(Dispatchers.Default).catch { emit(Result.failure(StudentError.Database)) }
+        }.flowOn(dispatcherProvider.default).catch { emit(Result.failure(StudentError.Database)) }
 
     override suspend fun insertHour(
         weekday: DayOfWeek,

@@ -73,11 +73,11 @@ sealed interface StudentDetailScreenEvent {
 }
 ```
 
-### 3. StudentDetailUiEffect (`dev.nenoeldeeb.education.absencerecord.presentation.screens.studentdetail.StudentDetailUiEffect`)
+### 3. StudentDetailScreenUiEffect (`dev.nenoeldeeb.education.absencerecord.presentation.screens.studentdetail.StudentDetailScreenUiEffect`)
 
 ```kotlin
-sealed interface StudentDetailUiEffect {
-    data object NavigateBack : StudentDetailUiEffect
+sealed interface StudentDetailScreenUiEffect {
+    data object NavigateBack : StudentDetailScreenUiEffect
 }
 ```
 

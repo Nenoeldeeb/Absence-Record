@@ -66,7 +66,7 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
     }
 
     override val scheduleRepository: ScheduleRepository by lazy {
-        ScheduleRepositoryImpl(AppDatabase.getDatabase(context).scheduleDao())
+        ScheduleRepositoryImpl(AppDatabase.getDatabase(context).scheduleDao(), dispatcherProvider)
     }
 
     override val scheduleUseCases: ScheduleUseCases by lazy {

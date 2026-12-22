@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students Screen — Absence Record Design</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="design-toolbar.js" defer></script>
+</head>
+<body>
+  <header class="inspector-header">
+    <div class="inspector-row">
+      <a href="index.html" class="inspector-brand">
+        <span class="inspector-brand-dot" aria-hidden="true"></span>
+        <span data-en="Absence Record" data-ar="سجل الغياب">Absence Record</span>
+      </a>
+      <nav class="inspector-nav" aria-label="Design pages">
+        <a href="index.html" data-en="Hub" data-ar="الرئيسية">Hub</a>
+        <a href="students.html" aria-current="page" data-en="Students" data-ar="الطلاب">Students</a>
+        <a href="calendar.html" data-en="Calendar" data-ar="التقويم">Calendar</a>
+        <a href="schedule.html" data-en="Schedule" data-ar="الجدول">Schedule</a>
+        <a href="student-detail.html" data-en="Student Detail" data-ar="تفاصيل الطالب">Student Detail</a>
+        <a href="dialogs.html" data-en="All Dialogs" data-ar="جميع النوافذ">All Dialogs</a>
+      </nav>
+      <div class="inspector-controls">
+        <div class="ctrl-group" role="group" aria-label="Theme">
+          <button type="button" class="ctrl-btn" data-ctrl="theme=light" aria-pressed="true">Light</button>
+          <button type="button" class="ctrl-btn" data-ctrl="theme=dark" aria-pressed="false">Dark</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Language">
+          <button type="button" class="ctrl-btn" data-ctrl="lang=en" aria-pressed="true">EN</button>
+          <button type="button" class="ctrl-btn" data-ctrl="lang=ar" aria-pressed="false">AR</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Device">
+          <button type="button" class="ctrl-btn" data-ctrl="device=phone" aria-pressed="true">Phone</button>
+          <button type="button" class="ctrl-btn" data-ctrl="device=tablet" aria-pressed="false">Tablet</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Orientation">
+          <button type="button" class="ctrl-btn" data-ctrl="orient=portrait" aria-pressed="true">Portrait</button>
+          <button type="button" class="ctrl-btn" data-ctrl="orient=landscape" aria-pressed="false">Landscape</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="Font scale">
+          <button type="button" class="ctrl-btn" data-ctrl="scale=1" aria-pressed="true">100%</button>
+          <button type="button" class="ctrl-btn" data-ctrl="scale=1.3" aria-pressed="false">130%</button>
+        </div>
+      </div>
+    </div>
+    <div class="state-bar" role="group" aria-label="Screen states">
+      <span class="state-bar-label">State:</span>
+      <button type="button" class="state-pill is-active" data-switch-state="roster">Default Roster</button>
+      <button type="button" class="state-pill" data-switch-state="search">Search Active</button>
+      <button type="button" class="state-pill" data-switch-state="sort-panel">Sort Panel</button>
+      <button type="button" class="state-pill" data-switch-state="filter-panel">Filter Panel</button>
+      <button type="button" class="state-pill" data-switch-state="dropdown-unassigned">Dropdown (Unassigned)</button>
+      <button type="button" class="state-pill" data-switch-state="dropdown">Class Dropdown Open</button>
+      <button type="button" class="state-pill" data-switch-state="multiselect">Multi-Selection</button>
+      <button type="button" class="state-pill" data-switch-state="empty-first">Empty (First Run)</button>
+      <button type="button" class="state-pill" data-switch-state="empty-filter">Empty (Filtered)</button>
+      <button type="button" class="state-pill" data-switch-state="empty-search">Empty (Search)</button>
+      <button type="button" class="state-pill" data-switch-state="snackbar">Undo Snackbar</button>
+      <span class="state-bar-label" style="margin-inline-start: 8px;">Dialogs:</span>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-add-student">Add Student</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-import">Import Selection</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-manage-classes">Manage Classes</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-bulk-delete">Bulk Delete</button>
+      <button type="button" class="state-pill is-dialog-trigger" data-open-dialog="dlg-export-delete">Export &amp; Delete</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="device-frame" data-device="phone" data-orient="portrait">
+      <div class="status-bar"><span>9:41</span><span>5G · 100%</span></div>
+
+      <!-- STATE 1: DEFAULT ROSTER -->
+      <div class="app-scaffold is-visible" data-state-panel="roster">
+        <header class="m3-top-app-bar students-top-bar">
+          <h1 class="m3-top-app-bar-title t-title-large" style="margin:0;" data-en="Students: 6" data-ar="الطلاب: 6">Students: 6</h1>
+          <div class="m3-top-app-bar-actions">
+            <button type="button" class="m3-icon-btn" aria-label="Search"><span class="icon" data-icon="search"></span></button>
+            <button type="button" class="m3-icon-btn is-tonal" aria-label="Filter"><span class="icon" data-icon="filter"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="Sort"><span class="icon" data-icon="sort"></span></button>
+          </div>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-list">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Ahmed Hassan</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">يوسف محمد علي</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Mariam Khaled</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Omar Tarek</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Laila Mansour</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 2 - B</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Tariq Nabil</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 2 - B</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+            </div>
+          </div>
+        </div>
+        <button type="button" class="m3-fab" aria-label="Add student"><span class="icon" data-icon="add"></span></button>
+      </div>
+
+      <!-- STATE 2: SEARCH ACTIVE -->
+      <div class="app-scaffold" data-state-panel="search">
+        <header class="m3-top-app-bar students-top-bar">
+          <button type="button" class="m3-icon-btn" aria-label="Close search"><span class="icon" data-icon="chevron_left"></span></button>
+          <input type="search" class="students-search-input t-body-large" dir="auto" value="Ahmed" data-en="Search students" data-ar="ابحث عن الطلاب" aria-label="Search students">
+          <button type="button" class="m3-icon-btn" aria-label="Clear search"><span class="icon" data-icon="close"></span></button>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-list">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Ahmed Hassan</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+            </div>
+          </div>
+        </div>
+        <button type="button" class="m3-fab" aria-label="Add student"><span class="icon" data-icon="add"></span></button>
+      </div>
+
+      <!-- STATE 3A: SORT PANEL OPEN -->
+      <div class="app-scaffold" data-state-panel="sort-panel">
+        <header class="m3-top-app-bar students-top-bar">
+          <h1 class="m3-top-app-bar-title t-title-large" style="margin:0;" data-en="Students: 6" data-ar="الطلاب: 6">Students: 6</h1>
+          <div class="m3-top-app-bar-actions">
+            <button type="button" class="m3-icon-btn" aria-label="Search"><span class="icon" data-icon="search"></span></button>
+            <button type="button" class="m3-icon-btn is-tonal" aria-label="Filter"><span class="icon" data-icon="filter"></span></button>
+            <button type="button" class="m3-icon-btn is-tonal" aria-label="Sort"><span class="icon" data-icon="sort"></span></button>
+          </div>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-sort-panel">
+              <div class="students-sort-half">
+                <button type="button" class="m3-btn-tonal t-label-large students-sort-month-btn">
+                  <span class="students-sort-month-label" data-en="November 2026" data-ar="نوفمبر 2026">November 2026</span>
+                  <span class="icon" data-icon="expand_more"></span>
+                </button>
+                <button type="button" class="m3-icon-btn" aria-label="Clear month filter"><span class="icon" data-icon="close"></span></button>
+              </div>
+              <button type="button" class="m3-btn-outlined t-label-large students-sort-toggle">
+                <span class="icon" data-icon="sort"></span>
+                <span data-en="Attendance" data-ar="الحضور">Attendance</span>
+              </button>
+            </div>
+            <div class="students-list">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Ahmed Hassan</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto" data-en="Grade 1 - A · November 2026" data-ar="Grade 1 - A · نوفمبر 2026">Grade 1 - A · November 2026</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">يوسف محمد علي</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto" data-en="Grade 1 - A · November 2026" data-ar="Grade 1 - A · نوفمبر 2026">Grade 1 - A · November 2026</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Mariam Khaled</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto" data-en="Grade 1 - A · November 2026" data-ar="Grade 1 - A · نوفمبر 2026">Grade 1 - A · November 2026</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Omar Tarek</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto" data-en="Grade 1 - A · November 2026" data-ar="Grade 1 - A · نوفمبر 2026">Grade 1 - A · November 2026</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Laila Mansour</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto" data-en="Grade 2 - B · November 2026" data-ar="Grade 2 - B · نوفمبر 2026">Grade 2 - B · November 2026</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Tariq Nabil</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto" data-en="Grade 2 - B · November 2026" data-ar="Grade 2 - B · نوفمبر 2026">Grade 2 - B · November 2026</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+            </div>
+          </div>
+        </div>
+        <button type="button" class="m3-fab" aria-label="Add student"><span class="icon" data-icon="add"></span></button>
+      </div>
+
+      <!-- STATE 3B: FILTER PANEL OPEN -->
+      <div class="app-scaffold" data-state-panel="filter-panel">
+        <header class="m3-top-app-bar students-top-bar">
+          <h1 class="m3-top-app-bar-title t-title-large" style="margin:0;" data-en="Students: 4 / 6" data-ar="الطلاب: 4 / 6">Students: 4 / 6</h1>
+          <div class="m3-top-app-bar-actions">
+            <button type="button" class="m3-icon-btn" aria-label="Search"><span class="icon" data-icon="search"></span></button>
+            <button type="button" class="m3-icon-btn is-tonal" aria-label="Filter"><span class="icon" data-icon="filter"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="Sort"><span class="icon" data-icon="sort"></span></button>
+          </div>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-filter-panel">
+              <div class="students-filter-row">
+                <button type="button" class="m3-btn-outlined t-label-large students-filter-trigger">
+                  <span data-en="1 class selected" data-ar="تم اختيار صف واحد">1 class selected</span>
+                </button>
+                <button type="button" class="m3-icon-btn" aria-label="Show unassigned only"><span class="icon" data-icon="close"></span></button>
+                <button type="button" class="m3-icon-btn" aria-label="Manage Classes"><span class="icon" data-icon="edit"></span></button>
+              </div>
+            </div>
+            <div class="students-list">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Ahmed Hassan</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">يوسف محمد علي</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Mariam Khaled</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Omar Tarek</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+            </div>
+          </div>
+        </div>
+        <button type="button" class="m3-fab" aria-label="Add student"><span class="icon" data-icon="add"></span></button>
+      </div>
+
+      <!-- STATE 4A: CLASS DROPDOWN OPEN (UNASSIGNED) -->
+      <div class="app-scaffold" data-state-panel="dropdown-unassigned">
+        <header class="m3-top-app-bar students-top-bar">
+          <h1 class="m3-top-app-bar-title t-title-large" style="margin:0;" data-en="Students: 2 / 6" data-ar="الطلاب: 2 / 6">Students: 2 / 6</h1>
+          <div class="m3-top-app-bar-actions">
+            <button type="button" class="m3-icon-btn" aria-label="Search"><span class="icon" data-icon="search"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="Filter"><span class="icon" data-icon="filter"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="Sort"><span class="icon" data-icon="sort"></span></button>
+          </div>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-filter-panel">
+              <div class="students-filter-row">
+                <button type="button" class="m3-btn-outlined t-label-large students-filter-trigger">
+                  <span data-en="Unassigned only" data-ar="غير المسجلين فقط">Unassigned only</span>
+                </button>
+                <button type="button" class="m3-icon-btn" aria-label="Manage Classes"><span class="icon" data-icon="edit"></span></button>
+                <div class="m3-dropdown-menu students-class-menu">
+                  <div class="m3-dropdown-item"><span class="m3-checkbox"></span><span class="t-body-large" dir="auto">Grade 1 - A</span></div>
+                  <div class="m3-dropdown-item"><span class="m3-checkbox"></span><span class="t-body-large" dir="auto">Grade 2 - B</span></div>
+                  <div class="m3-dropdown-item"><span class="m3-checkbox"></span><span class="t-body-large" dir="auto">Robotics Club</span></div>
+                </div>
+              </div>
+              <p class="t-label-small students-filter-hint" data-en="Showing unassigned students — select a class to see its students." data-ar="يتم عرض الطلاب غير المسجلين — حدد صفاً لعرض طلابه.">Showing unassigned students — select a class to see its students.</p>
+            </div>
+            <div class="students-list">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">سارة إبراهيم</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto" data-en="Unassigned" data-ar="غير مسجل">Unassigned</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Nourhan Adel</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto" data-en="Unassigned" data-ar="غير مسجل">Unassigned</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+            </div>
+          </div>
+        </div>
+        <button type="button" class="m3-fab" aria-label="Add student"><span class="icon" data-icon="add"></span></button>
+      </div>
+
+      <!-- STATE 4B: CLASS DROPDOWN OPEN (1 CLASS SELECTED) -->
+      <div class="app-scaffold" data-state-panel="dropdown">
+        <header class="m3-top-app-bar students-top-bar">
+          <h1 class="m3-top-app-bar-title t-title-large" style="margin:0;" data-en="Students: 4 / 6" data-ar="الطلاب: 4 / 6">Students: 4 / 6</h1>
+          <div class="m3-top-app-bar-actions">
+            <button type="button" class="m3-icon-btn" aria-label="Search"><span class="icon" data-icon="search"></span></button>
+            <button type="button" class="m3-icon-btn is-tonal" aria-label="Filter"><span class="icon" data-icon="filter"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="Sort"><span class="icon" data-icon="sort"></span></button>
+          </div>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-filter-panel">
+              <div class="students-filter-row">
+                <button type="button" class="m3-btn-outlined t-label-large students-filter-trigger">
+                  <span data-en="1 class selected" data-ar="تم اختيار صف واحد">1 class selected</span>
+                </button>
+                <button type="button" class="m3-icon-btn" aria-label="Show unassigned only"><span class="icon" data-icon="close"></span></button>
+                <button type="button" class="m3-icon-btn" aria-label="Manage Classes"><span class="icon" data-icon="edit"></span></button>
+                <div class="m3-dropdown-menu students-class-menu">
+                  <div class="m3-dropdown-item"><span class="m3-checkbox is-checked"><span class="icon icon-sm" data-icon="check"></span></span><span class="t-body-large" dir="auto">Grade 1 - A</span></div>
+                  <div class="m3-dropdown-item"><span class="m3-checkbox"></span><span class="t-body-large" dir="auto">Grade 2 - B</span></div>
+                  <div class="m3-dropdown-item"><span class="m3-checkbox"></span><span class="t-body-large" dir="auto">Robotics Club</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="students-list">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Ahmed Hassan</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">يوسف محمد علي</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Mariam Khaled</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Omar Tarek</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+            </div>
+          </div>
+        </div>
+        <button type="button" class="m3-fab" aria-label="Add student"><span class="icon" data-icon="add"></span></button>
+      </div>
+
+      <!-- STATE 5: MULTI-SELECTION MODE -->
+      <div class="app-scaffold" data-state-panel="multiselect">
+        <header class="students-multi-header">
+          <div class="students-multi-header-start">
+            <button type="button" class="m3-icon-btn" aria-label="Close"><span class="icon" data-icon="close"></span></button>
+            <span class="students-multi-header-title t-title-medium" data-en="3 selected / 6" data-ar="3 محدد / 6">3 selected / 6</span>
+          </div>
+          <div class="m3-top-app-bar-actions">
+            <button type="button" class="m3-icon-btn" aria-label="Toggle selection"><span class="icon" data-icon="select_all"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="Export"><span class="icon" data-icon="file_upload"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="More options"><span class="icon" data-icon="more_vert"></span></button>
+          </div>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-list">
+              <div class="m3-list-item is-selected">
+                <span class="icon" data-icon="check" style="color: var(--md-primary);"></span>
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Ahmed Hassan</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item is-selected">
+                <span class="icon" data-icon="check" style="color: var(--md-primary);"></span>
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">يوسف محمد علي</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item is-selected">
+                <span class="icon" data-icon="check" style="color: var(--md-primary);"></span>
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Mariam Khaled</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Omar Tarek</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Laila Mansour</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 2 - B</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Tariq Nabil</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 2 - B</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 6A: EMPTY (FIRST RUN) -->
+      <div class="app-scaffold" data-state-panel="empty-first">
+        <header class="m3-top-app-bar students-top-bar">
+          <h1 class="m3-top-app-bar-title t-title-large" style="margin:0;" data-en="Students: 0" data-ar="الطلاب: 0">Students: 0</h1>
+          <div class="m3-top-app-bar-actions">
+            <button type="button" class="m3-icon-btn" aria-label="Search"><span class="icon" data-icon="search"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="Filter"><span class="icon" data-icon="filter"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="Sort"><span class="icon" data-icon="sort"></span></button>
+          </div>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-empty-wrap">
+              <div class="students-empty-center">
+                <p class="t-body-medium" style="color: var(--md-on-surface-variant); margin:0;" data-en="No students added yet." data-ar="لم يتم إضافة طلاب بعد.">No students added yet.</p>
+              </div>
+              <button type="button" class="m3-btn-filled is-tall t-label-large" data-en="Add first student" data-ar="أضف أول طالب">Add first student</button>
+              <div style="block-size: 8px; flex: none;"></div>
+              <button type="button" class="m3-btn-outlined t-label-large" data-en="Import Students" data-ar="استيراد الطلاب">Import Students</button>
+              <div style="block-size: 12px; flex: none;"></div>
+              <p class="t-body-small" style="color: var(--md-on-surface-variant); margin:0;" data-en="Tip: create classes to organize your roster." data-ar="تلميح: أنشئ صفوفاً لتنظيم قائمة الطلاب.">Tip: create classes to organize your roster.</p>
+              <div style="block-size: 24px; flex: none;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 6B: EMPTY (FILTERED) -->
+      <div class="app-scaffold" data-state-panel="empty-filter">
+        <header class="m3-top-app-bar students-top-bar">
+          <h1 class="m3-top-app-bar-title t-title-large" style="margin:0;" data-en="Students: 0 / 6" data-ar="الطلاب: 0 / 6">Students: 0 / 6</h1>
+          <div class="m3-top-app-bar-actions">
+            <button type="button" class="m3-icon-btn" aria-label="Search"><span class="icon" data-icon="search"></span></button>
+            <button type="button" class="m3-icon-btn is-tonal" aria-label="Filter"><span class="icon" data-icon="filter"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="Sort"><span class="icon" data-icon="sort"></span></button>
+          </div>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-filter-panel">
+              <div class="students-filter-row">
+                <button type="button" class="m3-btn-outlined t-label-large students-filter-trigger">
+                  <span data-en="1 class selected" data-ar="تم اختيار صف واحد">1 class selected</span>
+                </button>
+                <button type="button" class="m3-icon-btn" aria-label="Show unassigned only"><span class="icon" data-icon="close"></span></button>
+                <button type="button" class="m3-icon-btn" aria-label="Manage Classes"><span class="icon" data-icon="edit"></span></button>
+              </div>
+            </div>
+            <div class="students-empty-wrap">
+              <div class="students-empty-center">
+                <p class="t-body-medium" style="color: var(--md-on-surface-variant); margin: 0;" data-en="No students found for the current filter." data-ar="لم يتم العثور على طلاب للتصفية الحالية.">No students found for the current filter.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="m3-fab" aria-label="Add student"><span class="icon" data-icon="add"></span></button>
+      </div>
+
+      <!-- STATE 7: EMPTY (SEARCH NO RESULTS) -->
+      <div class="app-scaffold" data-state-panel="empty-search">
+        <header class="m3-top-app-bar students-top-bar">
+          <button type="button" class="m3-icon-btn" aria-label="Close search"><span class="icon" data-icon="chevron_left"></span></button>
+          <input type="search" class="students-search-input t-body-large" dir="auto" value="Zzz" aria-label="Search students">
+          <button type="button" class="m3-icon-btn" aria-label="Clear search"><span class="icon" data-icon="close"></span></button>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-empty-wrap">
+              <div class="students-empty-center">
+                <p class="t-body-medium" style="color: var(--md-on-surface-variant); margin:0;" data-en="No students match “Zzz”." data-ar="لا يوجد طلاب يطابقون “Zzz”.">No students match “Zzz”.</p>
+              </div>
+              <button type="button" class="m3-btn-outlined t-label-large" data-en="Clear search" data-ar="مسح البحث">Clear search</button>
+              <div style="block-size: 24px; flex: none;"></div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="m3-fab" aria-label="Add student"><span class="icon" data-icon="add"></span></button>
+      </div>
+
+      <!-- STATE 8: UNDO SNACKBAR -->
+      <div class="app-scaffold" data-state-panel="snackbar">
+        <header class="m3-top-app-bar students-top-bar">
+          <h1 class="m3-top-app-bar-title t-title-large" style="margin:0;" data-en="Students: 5" data-ar="الطلاب: 5">Students: 5</h1>
+          <div class="m3-top-app-bar-actions">
+            <button type="button" class="m3-icon-btn" aria-label="Search"><span class="icon" data-icon="search"></span></button>
+            <button type="button" class="m3-icon-btn is-tonal" aria-label="Filter"><span class="icon" data-icon="filter"></span></button>
+            <button type="button" class="m3-icon-btn" aria-label="Sort"><span class="icon" data-icon="sort"></span></button>
+          </div>
+        </header>
+        <div class="app-body">
+          <div class="students-column">
+            <div class="students-list">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">يوسف محمد علي</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Mariam Khaled</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Omar Tarek</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 1 - A</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Laila Mansour</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 2 - B</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+              <div class="m3-list-item">
+                <div class="m3-list-item-content">
+                  <span class="t-body-large students-row-name" dir="auto">Tariq Nabil</span>
+                  <div class="students-row-sub"><span class="icon icon-sm" data-icon="person"></span><span class="t-body-small students-row-sub-text" dir="auto">Grade 2 - B</span></div>
+                </div>
+              </div>
+              <hr class="m3-divider">
+            </div>
+          </div>
+        </div>
+        <div class="m3-snackbar is-above-fab" role="status">
+          <span class="m3-snackbar-text t-body-medium" data-en="Selected students deleted successfully." data-ar="تم حذف الطلاب المحددين بنجاح">Selected students deleted successfully.</span>
+          <button type="button" class="m3-snackbar-action t-label-large" data-en="Undo" data-ar="تراجع">Undo</button>
+        </div>
+        <button type="button" class="m3-fab" aria-label="Add student"><span class="icon" data-icon="add"></span></button>
+      </div>
+
+      <div class="nav-gesture-bar"><div class="nav-gesture-pill"></div></div>
+
+      <!-- DIALOG 1: ADD STUDENT -->
+      <dialog id="dlg-add-student" class="m3-dialog is-schedule-dialog" closedby="any" aria-labelledby="dlg-add-student-title">
+        <h2 id="dlg-add-student-title" class="m3-dialog-title t-headline-small" data-en="Enter new student name" data-ar="أدخل اسم الطالب الجديد">Enter new student name</h2>
+        <div class="m3-dialog-body">
+          <div class="m3-outlined-field" style="margin-top:8px;">
+            <span class="m3-outlined-field-label" data-en="Student name" data-ar="اسم الطالب">Student name</span>
+            <input type="text" class="m3-outlined-field-input t-body-large" dir="auto" value="Salma Hany" aria-label="Student name">
+          </div>
+          <div class="m3-outlined-field" style="margin-top:16px;">
+            <span class="m3-outlined-field-label" data-en="Class Filter" data-ar="صفِّ الصفوف">Class Filter</span>
+            <span class="m3-outlined-field-input t-body-large" data-en="Unassigned" data-ar="غير مسجل">Unassigned</span>
+            <span class="icon" style="color:var(--md-on-surface);" data-icon="arrow_drop_down"></span>
+          </div>
+          <button type="button" class="m3-btn-text t-label-large" style="align-self: center; margin-top: 16px;">
+            <span class="icon" data-icon="file_upload"></span>
+            <span data-en="Import Students" data-ar="استيراد الطلاب">Import Students</span>
+          </button>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" commandfor="dlg-add-student" command="close" onclick="this.closest('dialog').close()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+          <button type="button" class="m3-btn-filled t-label-large" onclick="this.closest('dialog').close()" data-en="Add" data-ar="أضف">Add</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 2: IMPORT SELECTION -->
+      <dialog id="dlg-import" class="m3-dialog is-schedule-dialog" closedby="any" aria-labelledby="dlg-import-title">
+        <h2 id="dlg-import-title" class="m3-dialog-title t-headline-small" data-en="Select Students to Import" data-ar="اختر الطلاب للاستيراد">Select Students to Import</h2>
+        <div class="m3-dialog-body">
+          <p class="t-body-medium students-import-msg" data-en="Found 3 students. Existing students with the same name will have dates merged:" data-ar="تم العثور على 3 طلاب. سيتم دمج التواريخ للطلاب الموجودين بنفس الاسم:">Found 3 students. Existing students with the same name will have dates merged:</p>
+          <div class="students-import-select-all">
+            <span class="m3-checkbox"></span>
+            <span class="t-label-large" data-en="Select All / Deselect All" data-ar="تحديد الكل / إلغاء تحديد الكل">Select All / Deselect All</span>
+          </div>
+          <hr class="m3-divider">
+          <div class="students-import-list">
+            <div class="students-import-row">
+              <span class="m3-checkbox is-checked"><span class="icon icon-sm" data-icon="check"></span></span>
+              <span class="t-body-large students-import-name">Salma Hany</span>
+              <span class="t-body-small students-import-count" data-en="(2 dates)" data-ar="(2 تواريخ)">(2 dates)</span>
+            </div>
+            <hr class="m3-divider">
+            <div class="students-import-row">
+              <span class="m3-checkbox is-checked"><span class="icon icon-sm" data-icon="check"></span></span>
+              <span class="t-body-large students-import-name">ياسين عمر</span>
+              <span class="t-body-small students-import-count" data-en="(1 dates)" data-ar="(1 تواريخ)">(1 dates)</span>
+            </div>
+            <hr class="m3-divider">
+            <div class="students-import-row">
+              <span class="m3-checkbox"></span>
+              <span class="t-body-large students-import-name">Hana Sherif</span>
+              <span class="t-body-small students-import-count" data-en="(0 dates)" data-ar="(0 تواريخ)">(0 dates)</span>
+            </div>
+            <hr class="m3-divider">
+          </div>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+          <button type="button" class="m3-btn-filled t-label-large" onclick="this.closest('dialog').close()" data-en="Import Selected" data-ar="استيراد المحدد">Import Selected</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 3: MANAGE CLASSES -->
+      <dialog id="dlg-manage-classes" class="m3-dialog is-schedule-dialog" closedby="any" aria-labelledby="dlg-manage-classes-title">
+        <h2 id="dlg-manage-classes-title" class="m3-dialog-title t-headline-small" data-en="Manage Classes" data-ar="إدارة الصفوف">Manage Classes</h2>
+        <div class="m3-dialog-body">
+          <div class="students-manage-add-row">
+            <div class="m3-outlined-field" style="flex:1;">
+              <span class="m3-outlined-field-label" data-en="New class name" data-ar="اسم صف جديد">New class name</span>
+              <input type="text" class="m3-outlined-field-input t-body-large" dir="auto" value="" aria-label="New class name">
+            </div>
+            <button type="button" class="m3-icon-btn" disabled aria-label="Add"><span class="icon" data-icon="add"></span></button>
+          </div>
+          <hr class="m3-divider" style="margin-block: 8px 4px;">
+          <div class="students-manage-list">
+            <div class="students-manage-row">
+              <span class="t-body-medium" style="flex:1; min-inline-size:0;" dir="auto">Grade 1 - A</span>
+              <button type="button" class="m3-icon-btn" aria-label="Edit"><span class="icon" data-icon="edit"></span></button>
+              <button type="button" class="m3-icon-btn is-error" aria-label="Delete"><span class="icon" data-icon="delete"></span></button>
+            </div>
+            <div class="students-manage-row">
+              <span class="t-body-medium" style="flex:1; min-inline-size:0;" dir="auto">Grade 2 - B</span>
+              <button type="button" class="m3-icon-btn" aria-label="Edit"><span class="icon" data-icon="edit"></span></button>
+              <button type="button" class="m3-icon-btn is-error" aria-label="Delete"><span class="icon" data-icon="delete"></span></button>
+            </div>
+            <div class="students-manage-row">
+              <span class="t-body-medium" style="flex:1; min-inline-size:0;" dir="auto">Robotics Club</span>
+              <button type="button" class="m3-icon-btn" aria-label="Edit"><span class="icon" data-icon="edit"></span></button>
+              <button type="button" class="m3-icon-btn is-error" aria-label="Delete"><span class="icon" data-icon="delete"></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Close" data-ar="إغلاق">Close</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 4: BULK DELETE CONFIRMATION -->
+      <dialog id="dlg-bulk-delete" class="m3-dialog is-schedule-dialog" closedby="any" aria-labelledby="dlg-bulk-delete-title">
+        <div class="m3-dialog-icon"><span class="icon" data-icon="warning"></span></div>
+        <h2 id="dlg-bulk-delete-title" class="m3-dialog-title is-confirm-title t-headline-small" data-en="Delete Selected Students?" data-ar="حذف الطلاب المحددين؟">Delete Selected Students?</h2>
+        <div class="m3-dialog-body">
+          <p class="t-body-medium" style="margin:0;" data-en="Are you sure you want to delete 2 students? This action cannot be undone." data-ar="هل أنت متأكد من أنك تود حذف طالبين لا يمكن التراجع عن هذه الخطوة">Are you sure you want to delete 2 students? This action cannot be undone.</p>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+          <button type="button" class="m3-btn-filled is-error is-tall t-label-large" onclick="this.closest('dialog').close()" data-en="Delete" data-ar="حذف">Delete</button>
+        </div>
+      </dialog>
+
+      <!-- DIALOG 5: EXPORT & DELETE CONFIRMATION -->
+      <dialog id="dlg-export-delete" class="m3-dialog is-schedule-dialog" closedby="any" aria-labelledby="dlg-export-delete-title">
+        <div class="m3-dialog-icon"><span class="icon" data-icon="warning"></span></div>
+        <h2 id="dlg-export-delete-title" class="m3-dialog-title is-confirm-title t-headline-small" data-en="Export and delete selected students?" data-ar="تصدير وحذف الطلاب المحددين؟">Export and delete selected students?</h2>
+        <div class="m3-dialog-body">
+          <p class="t-body-medium" style="margin:0;" data-en="This will export 2 students, then delete them. Attendance records are permanently deleted. You can restore from the backup file or Undo right after." data-ar="سيتم تصدير طالبين ثم حذفهما. سيتم حذف سجلات الحضور نهائياً. يمكنك الاستعادة من ملف النسخة الاحتياطية أو التراجع مباشرة.">This will export 2 students, then delete them. Attendance records are permanently deleted. You can restore from the backup file or Undo right after.</p>
+        </div>
+        <div class="m3-dialog-actions">
+          <button type="button" class="m3-btn-text t-label-large" onclick="this.closest('dialog').close()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+          <button type="button" class="m3-btn-filled is-error is-tall t-label-large" onclick="this.closest('dialog').close()" data-en="Export &amp; Delete" data-ar="تصدير ثم حذف">Export &amp; Delete</button>
+        </div>
+      </dialog>
+    </div>
+  </main>
+</body>
+</html>

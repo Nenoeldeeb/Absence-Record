@@ -88,7 +88,7 @@ app/src/main/java/dev/nenoeldeeb/education/absencerecord/
 │   │       ├── StudentDetailViewModel.kt      # Detail ViewModel
 │   │       ├── StudentDetailScreenState.kt    # Single immutable ScreenState
 │   │       ├── StudentDetailScreenEvent.kt    # Sealed interface ScreenEvent
-│   │       ├── StudentDetailUiEffect.kt       # One-time side effects (NavigateBack)
+│   │       ├── StudentDetailScreenUiEffect.kt       # One-time side effects (NavigateBack)
 │   │       └── dialogs/
 │   │           ├── EditStudentNameDialog.kt
 │   │           ├── ChangeClassDialog.kt

@@ -12,6 +12,7 @@ plugins {
 android {
     namespace = "dev.nenoeldeeb.education.absencerecord"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "dev.nenoeldeeb.education.absencerecord"
@@ -83,14 +84,14 @@ android {
     testOptions { unitTests { all { it.useJUnitPlatform() } } }
 
     sourceSets {
-        getByName("androidTest").assets.srcDir(files("$projectDir/schemas"))
+        getByName("androidTest").assets.directories.add("$projectDir/schemas")
     }
 }
 
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
 ktlint {
-    version.set("1.0.1")
+    version.set(libs.versions.ktlintEngine.get())
     android.set(true)
     verbose.set(true)
     reporters {
@@ -111,18 +112,17 @@ dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     // implementation dependencies (alphabetical)
-    implementation(libs.androidx.activity)
     implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.viewModel.compose)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.activity)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.room.ktx)
-    implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.google.accompanist.pager)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.room.ktx)
+    implementation(libs.androidx.room.runtime)
     implementation(libs.jetbrains.kotlinx.coroutines.android)
     implementation(libs.jetbrains.kotlinx.coroutines.core)
     implementation(libs.jetbrains.kotlinx.datetime)
@@ -137,12 +137,12 @@ dependencies {
 
     // androidTest implementations (alphabetical)
     androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.androidx.test.espresso)
     androidTestImplementation(libs.androidx.test.junit)
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.rules)
-    androidTestImplementation(libs.androidx.room.testing)
+    androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.jetbrains.kotlin.test)
     androidTestImplementation(libs.jetbrains.kotlinx.coroutines.test)
     androidTestImplementation(libs.junit4)
@@ -158,8 +158,9 @@ dependencies {
     testRuntimeOnly(libs.junit6.launcher)
 }
 
-tasks.getByPath("preBuild").dependsOn("ktlintFormat")
-
+tasks.named("lint").configure {
+    dependsOn(tasks.ktlintCheck)
+}
 tasks.named("clean").configure {
     doLast {
         rootDir
