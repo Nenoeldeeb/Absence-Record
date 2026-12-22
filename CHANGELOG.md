@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.6.1] - 2026-12-22
+
+### Fixed
+- **The attendance sound sometimes played twice.** The "present" cue used `TONE_SUP_PIP`, which is itself a two-pulse *pip-pip* pattern, so a single tap could sound like two. It is now the single-pulse `TONE_PROP_BEEP`, and removing attendance uses `TONE_PROP_NACK`. Playback is also rate-limited to one cue per 150 ms.
+- **A rapid double-tap could mark the same attendance twice.** Marking or unmarking a student on a date is now guarded while the first write is still in flight, so a second tap on the same student and date is ignored rather than queuing a duplicate write and a second sound.
+- The Arabic export-and-delete confirmation was missing its `zero` plural form, which lint flags as an error for Arabic.
+
+### Under the hood
+- **Every feature screen now follows the same split.** Calendar, Students, Schedule and Student Detail each have a thin `Screen.kt` that wires the ViewModel and a stateless `ScreenContent.kt` that owns the Scaffold, snackbars, body and dialogs — so each screen can be driven by a test harness without a ViewModel.
+- Students' `handlers/` are retired in favour of `delegates/` (`BulkActionDelegate`, `ClassActionDelegate`, `ImportExportDelegate`, `SearchDelegate`, `UndoDeleteStudentsDelegate`), and the Calendar gained an `AttendanceBookingDelegate`, keeping every ViewModel under the 300-line cap.
+- Cross-feature composables (time picker, weekday selector, calendar days, confirm dialog) moved to `presentation/screens/components/`, and one-file-per-dialog `dialogs/` folders with an aggregator per screen replace the inline dialogs.
+- Current-date helpers are centralised in `DateFormatter` instead of being re-derived from the clock in several places.
+- `ScheduleRepositoryImpl` takes an injected `DispatcherProvider` rather than hard-coding `Dispatchers.Default`, so it can be tested on a controlled dispatcher.
+- `lint` now depends on `ktlintCheck` at configuration time, and the build no longer auto-formats on `preBuild` — run `./gradlew ktlintFormat` before committing.
+- Added an interactive HTML/CSS design-system showcase under `design/`, and upgraded Spec Kit to 1.4.3.
+- Version catalog cleaned up: naming typos fixed, the ktlint engine version moved into the catalog, and the unused `accompanist-pager` dependency removed.
+- Build upgrades: Gradle 9.9.2, AGP 9.5.2, Compose BOM 2026.11.01, kotlinx-serialization 1.13.0, Lifecycle 2.11.1, MockK 1.14.12.
+
 ## [1.6.0] - 2026-10-18
 
 ### Added
@@ -47,5 +65,6 @@ All notable changes to this project are documented in this file.
 - Constitution amended to v1.2.0.
 - Build upgrades: Gradle 9.6.0, AGP 9.4.1, Kotlin 2.4.21, KSP 2.3.6, Compose BOM 2026.09.00, Room 2.8.5, JUnit 6.1.3, core-ktx 1.19.1.
 
+[1.6.1]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.6.1
 [1.6.0]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.6.0
 [1.5.0]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.5.0
