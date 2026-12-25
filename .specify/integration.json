@@ -1,5 +1,5 @@
 {
-  "version": "1.4.3",
+  "version": "1.5.1",
   "integration_state_schema": 1,
   "installed_integrations": [
     "agy",
@@ -15,6 +15,6 @@
       "invoke_separator": "."
     }
   },
-  "integration": "agy",
-  "default_integration": "agy"
+  "integration": "opencode",
+  "default_integration": "opencode"
 }
