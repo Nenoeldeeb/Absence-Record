@@ -3,6 +3,7 @@ installed:
 - brownfield
 - bug
 - superspec
+- tinyspec
 settings:
   auto_execute_hooks: true
 hooks:
@@ -43,4 +44,13 @@ hooks:
     priority: 10
     prompt: Run Superpowers review against the specification and implementation?
     description: Review implementation against the spec, plan, tasks, and constitution
+    condition: null
+  before_specify:
+  - extension: tinyspec
+    command: speckit.tinyspec.classify
+    enabled: true
+    optional: true
+    priority: 10
+    prompt: Check if this task is small enough for the lightweight tinyspec workflow?
+    description: Auto-classify task complexity before starting the full SDD workflow
     condition: null
