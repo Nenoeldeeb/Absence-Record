@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.6.2] - 2026-12-28
+
+### Fixed
+- **Backup export could silently report success when a file stream failed to open.** Writing to a `content://` URI now opens the stream in truncating mode (`"wt"`) so overwriting an existing backup never leaves trailing bytes behind, and returns an explicit write error if the platform returns a `null` output stream.
+- **Failed report image compression could leave a partial file behind.** If `Bitmap.compress` returns `false` or throws while saving a monthly attendance report, the incomplete PNG is now deleted and a structured report-generation error is returned.
+- **Long or path-unsafe student names could break report saving.** Report filenames now sanitize path separators, null bytes, and `..` traversal tokens to underscores (keeping spaces and Arabic/Unicode intact) and cap the name segment at 200 UTF-8 bytes on whole character boundaries to stay within Android's 255-byte filename limit.
+- **First attendance tap sound could be swallowed on cold load.** `SoundPlayer` now tracks its 150 ms debounce with a monotonic `TimeMark` starting as `null`, ensuring the first audible tap always plays immediately.
+- **Post-midnight time wrapping and localized numerals.** `TimeFormatter` now normalizes minute inputs with floor-modulo `1440` using `kotlinx.datetime.LocalTime` and bilingual string-resource templates, preventing wraparound crashes and rendering locale-native numerals automatically.
+- **Locale-independent student running order.** `LessonSlotPlanner` now uses Kotlin's locale-invariant `String.lowercase()` for tie-breaking so student ordering never shifts across device locales.
+
+### Under the hood
+- **Kotlin Multiplatform library portability (`009-kotlin-library-migration`).** Added `kotlinx-io-core` `0.9.3` for streaming 32 MB bounded backup reads (decoding directly from a `Buffer` without a duplicate intermediate byte array) and multiplatform file I/O; removed avoidable `java.*` imports and JVM-only stdlib calls across production and test suites, isolating `java.io.File` strictly to the mandatory `FileProvider.getUriForFile` handoff.
+- **Eliminated all inline fully qualified names (FQNs)** across build scripts, production code, unit tests, and instrumented tests (using `import androidx.compose.material3.R as m3R` where Material 3 `R` collides with the app `R`).
+- Added test coverage for I/O failure modes, report filename sanitization, locale-invariant planner ordering, sound-player throttling, time formatting, and `UiText` equality.
+- Added app screenshots to `README.md`, added the Spec Kit `tinyspec` extension, and amended the project constitution to v1.3.0 (KMP portability) and v1.4.0 (no inline FQNs).
+
 ## [1.6.1] - 2026-12-22
 
 ### Fixed
@@ -65,6 +81,7 @@ All notable changes to this project are documented in this file.
 - Constitution amended to v1.2.0.
 - Build upgrades: Gradle 9.6.0, AGP 9.4.1, Kotlin 2.4.21, KSP 2.3.6, Compose BOM 2026.09.00, Room 2.8.5, JUnit 6.1.3, core-ktx 1.19.1.
 
+[1.6.2]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.6.2
 [1.6.1]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.6.1
 [1.6.0]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.6.0
 [1.5.0]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.5.0
