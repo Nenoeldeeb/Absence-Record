@@ -10,44 +10,31 @@ import kotlin.test.assertTrue
 @DisplayName("ParsedStudentImportData Tests")
 class ParsedStudentImportDataTest {
     @Test
-    fun `should create ParsedStudentImportData with generated id`() {
+    fun `should create ParsedStudentImportData with explicit id`() {
         // Arrange
         val exportData =
             StudentExportData(name = "John Doe", dates = listOf("2024-12-23", "2024-12-24"))
 
         // Act
-        val parsed = ParsedStudentImportData(exportData)
+        val parsed = ParsedStudentImportData(exportData, id = 1)
 
         // Assert
         assertEquals(exportData, parsed.originalData)
-        assertNotEquals(0, parsed.id)
+        assertEquals(1, parsed.id)
     }
 
     @Test
-    fun `should generate consistent id for same object instance`() {
+    fun `should distinguish duplicate student rows with distinct explicit ids`() {
         // Arrange
         val exportData = StudentExportData(name = "John Doe", dates = listOf("2024-12-23"))
 
         // Act
-        val parsed1 = ParsedStudentImportData(exportData)
-        val parsed2 = ParsedStudentImportData(exportData)
+        val parsed1 = ParsedStudentImportData(exportData, id = 1)
+        val parsed2 = ParsedStudentImportData(exportData, id = 2)
 
-        // Assert - Same object instance should generate same identity hash code
-        assertEquals(parsed2.id, parsed1.id)
-    }
-
-    @Test
-    fun `should generate different ids for different object instances with same data`() {
-        // Arrange
-        val exportData1 = StudentExportData(name = "John Doe", dates = listOf("2024-12-23"))
-        val exportData2 = StudentExportData(name = "John Doe", dates = listOf("2024-12-23"))
-
-        // Act
-        val parsed1 = ParsedStudentImportData(exportData1)
-        val parsed2 = ParsedStudentImportData(exportData2)
-
-        // Assert - Different object instances should have different identity hash codes
+        // Assert
         assertNotEquals(parsed2.id, parsed1.id)
+        assertNotEquals(parsed2, parsed1)
     }
 
     @Test
@@ -56,11 +43,11 @@ class ParsedStudentImportDataTest {
         val exportData = StudentExportData(name = "John Doe", dates = emptyList())
 
         // Act
-        val parsed = ParsedStudentImportData(exportData)
+        val parsed = ParsedStudentImportData(exportData, id = 1)
 
         // Assert
         assertTrue(parsed.originalData.dates.isEmpty())
-        assertNotEquals(0, parsed.id)
+        assertEquals(1, parsed.id)
     }
 
     @Test
@@ -73,7 +60,7 @@ class ParsedStudentImportDataTest {
         val exportData = StudentExportData(name = "John Doe", dates = dates)
 
         // Act
-        val parsed = ParsedStudentImportData(exportData)
+        val parsed = ParsedStudentImportData(exportData, id = 1)
 
         // Assert
         assertEquals(365, parsed.originalData.dates.size)
@@ -83,14 +70,16 @@ class ParsedStudentImportDataTest {
     fun `should support equality comparison`() {
         // Arrange
         val exportData1 = StudentExportData(name = "John", dates = listOf("2024-12-23"))
-        val exportData2 = StudentExportData(name = "John", dates = listOf("2024-12-23"))
-        val parsed1 = ParsedStudentImportData(exportData1)
-        val parsed2 = ParsedStudentImportData(exportData1) // Same instance
-        val parsed3 = ParsedStudentImportData(exportData2) // Different instance, same data
+        val exportData2 = StudentExportData(name = "Jane", dates = listOf("2024-12-23"))
+        val parsed1 = ParsedStudentImportData(exportData1, id = 1)
+        val sameDataSameId = ParsedStudentImportData(exportData1.copy(), id = 1)
+        val sameDataDifferentId = ParsedStudentImportData(exportData1, id = 2)
+        val differentDataSameId = ParsedStudentImportData(exportData2, id = 1)
 
         // Assert
-        assertEquals(parsed2, parsed1) // Same underlying object
-        assertNotEquals(parsed3, parsed1) // Different underlying object
+        assertEquals(sameDataSameId, parsed1)
+        assertNotEquals(sameDataDifferentId, parsed1)
+        assertNotEquals(differentDataSameId, parsed1)
     }
 
     @Test
@@ -98,7 +87,7 @@ class ParsedStudentImportDataTest {
         // Arrange
         val exportData1 = StudentExportData(name = "John", dates = listOf("2024-12-23"))
         val exportData2 = StudentExportData(name = "Jane", dates = listOf("2024-12-24"))
-        val original = ParsedStudentImportData(exportData1)
+        val original = ParsedStudentImportData(exportData1, id = 1)
 
         // Act
         val copied = original.copy(originalData = exportData2)
@@ -106,6 +95,7 @@ class ParsedStudentImportDataTest {
         // Assert
         assertEquals(exportData2, copied.originalData)
         assertNotEquals(original.originalData, copied.originalData)
+        assertEquals(original.id, copied.id)
     }
 
     @Test
@@ -115,7 +105,7 @@ class ParsedStudentImportDataTest {
             StudentExportData(name = "John Doe", dates = listOf("2024-12-23", "2024-12-24"))
 
         // Act
-        val parsed = ParsedStudentImportData(exportData)
+        val parsed = ParsedStudentImportData(exportData, id = 1)
 
         // Assert
         assertSame(exportData, parsed.originalData)

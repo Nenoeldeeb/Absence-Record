@@ -1,0 +1,19 @@
+feature: kotlin-library-migration
+created: 2026-12-26
+current_phase: review
+phases:
+  constitution: { status: done, updated: 2026-12-27 }
+  specify:      { status: done, updated: 2026-12-26 }
+  brainstorm:   { status: done, updated: 2026-12-27, sessions: 2, questions_asked: 7 }
+  plan:         { status: done, updated: 2026-12-27, artifacts: [research.md, data-model.md, contracts/localization-and-io-contracts.md, quickstart.md] }
+  tasks:        { status: done, updated: 2026-12-27, task_count: 35, checkpoints: 6, analyze_rounds: 1 }
+  execute:      { status: done, updated: 2026-12-27, phase: 7, completed_tasks: 35, total_tasks: 35 }
+  review:       { status: done, updated: 2026-12-27, artifact: checklist-review.md }
+  gates:
+    baseline_check: { status: pass, updated: 2026-12-27 }
+    jvm_unit:       { status: pass, updated: 2026-12-27, tests: 696 }
+    ktlint_check:   { status: pass, updated: 2026-12-27 }
+    line_cap:       { status: pass, updated: 2026-12-27, max_lines: 300 }
+    device_api_26:       { status: pass, updated: 2026-12-27, tests: 345, note: "pre-Phase-7 run; no emulators connected for Phase 7 re-run" }
+    device_api_35:       { status: pass, updated: 2026-12-27, tests: 345, note: "pre-Phase-7 run; no emulators connected for Phase 7 re-run" }
+    talkback_spot_check: { status: pass, updated: 2026-12-27 }
