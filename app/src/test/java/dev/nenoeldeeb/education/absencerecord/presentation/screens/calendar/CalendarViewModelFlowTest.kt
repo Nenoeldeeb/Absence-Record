@@ -2,6 +2,7 @@ package dev.nenoeldeeb.education.absencerecord.presentation.screens.calendar
 
 import dev.nenoeldeeb.education.absencerecord.R
 import dev.nenoeldeeb.education.absencerecord.domain.models.Student
+import dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance
 import dev.nenoeldeeb.education.absencerecord.domain.models.StudentError
 import dev.nenoeldeeb.education.absencerecord.presentation.utils.UiText
 import io.mockk.coEvery
@@ -31,7 +32,7 @@ class CalendarViewModelFlowTest : CalendarViewModelTestBase() {
             val students = listOf(Student(1, "S1"))
             val attendance =
                 listOf(
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(
+                    StudentAttendance(
                         studentId = 1,
                         date = date
                     )
@@ -56,14 +57,14 @@ class CalendarViewModelFlowTest : CalendarViewModelTestBase() {
             val students = listOf(Student(1, "S1"), Student(2, "S2"))
             val attendanceA =
                 listOf(
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(
+                    StudentAttendance(
                         studentId = 1,
                         date = dateA
                     )
                 )
             val attendanceB =
                 listOf(
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(
+                    StudentAttendance(
                         studentId = 2,
                         date = dateB
                     )
@@ -100,7 +101,7 @@ class CalendarViewModelFlowTest : CalendarViewModelTestBase() {
             val students = listOf(Student(1, "S1"))
             val attendance =
                 listOf(
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(
+                    StudentAttendance(
                         studentId = 1,
                         date = date
                     )
@@ -127,7 +128,7 @@ class CalendarViewModelFlowTest : CalendarViewModelTestBase() {
             val date = LocalDate(2026, Month.FEBRUARY, 15)
             val students = listOf(Student(1, "S1"), Student(2, "S2"))
             val attendanceFlow =
-                MutableSharedFlow<Result<List<dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance>>>(
+                MutableSharedFlow<Result<List<StudentAttendance>>>(
                     replay = 1
                 )
 
@@ -136,7 +137,7 @@ class CalendarViewModelFlowTest : CalendarViewModelTestBase() {
 
             val initialAttendance =
                 listOf(
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(
+                    StudentAttendance(
                         studentId = 1,
                         date = date
                     )
@@ -152,11 +153,11 @@ class CalendarViewModelFlowTest : CalendarViewModelTestBase() {
 
             val updatedAttendance =
                 listOf(
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(
+                    StudentAttendance(
                         studentId = 1,
                         date = date
                     ),
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(
+                    StudentAttendance(
                         studentId = 2,
                         date = date
                     )

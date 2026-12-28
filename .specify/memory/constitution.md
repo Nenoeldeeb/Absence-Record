@@ -2,6 +2,19 @@
 SYNC IMPACT REPORT
 ==================
 
+--- Amendment 2026-12-28 (no-inline-fqn) ---
+- Version change: 1.3.0 → 1.4.0
+- List of modified principles:
+  * Principle V: Simplicity, Performance, & Code Consistency (added mandatory
+    top-level import rule prohibiting inline fully qualified names)
+- Added sections: None
+- Added to Development Quality Gates:
+  * No Inline Fully Qualified Names
+- Removed sections: None
+- Follow-up TODOs:
+  * Align `AGENTS.md` (and `README.md` if applicable) with the new no-inline-FQN
+    rule per Governance (not modified here due to `speckit-constitution` scope).
+
 --- Amendment 2026-12-27 (009-kotlin-library-migration) ---
 - Version change: 1.2.0 → 1.3.0
 - List of modified principles:
@@ -127,6 +140,16 @@ MUST be decomposed into smaller, focused units. This keeps each file's
 responsibility narrow and reviewable. Refactoring a file that exceeds this
 limit takes priority over new feature work.
 
+All source, build (`.kts`), and test files MUST NOT use inline fully qualified
+names (FQNs) in code (types, functions, properties, enum entries, or
+annotations). Referenced symbols MUST be brought in via top-level `import`
+statements; when two symbols share a simple name (for example,
+`androidx.compose.material3.R` alongside the app's `R`), resolve the collision
+with an explicit import alias (`import ... as ...`, ordered per `.editorconfig`)
+rather than an inline FQN. Package-level KDoc links (which Kotlin cannot import)
+and string literals (such as `applicationId` or `FileProvider` authority
+strings) are excluded.
+
 ### VI. Accessibility
 
 All user-facing composables MUST be accessible. Interactive elements MUST have
@@ -225,6 +248,10 @@ preferred over letting a ViewModel grow.
 
 - **Code Style Compliance**: Run `./gradlew ktlintFormat` to keep formatting
   aligned with the style guide. Builds do NOT auto-format.
+- **No Inline Fully Qualified Names**: Source, build (`.kts`), and test files
+  MUST import all referenced symbols at the top level rather than writing inline
+  FQNs. Resolve simple-name collisions with aliased imports (`import ... as ...`)
+  ordered per `.editorconfig`.
 - **Max Line Count**: Every source file (including test files) MUST NOT exceed
   300 lines. Break large files into smaller, focused units before submitting
   any pull request.
@@ -278,4 +305,4 @@ preferred over letting a ViewModel grow.
 - Development tools, including Spec-Kit commands, must consult these guidelines
   to ensure consistency.
 
-**Version**: 1.3.0 | **Ratified**: 2026-05-22 | **Last Amended**: 2026-12-27
+**Version**: 1.4.0 | **Ratified**: 2026-05-22 | **Last Amended**: 2026-12-28

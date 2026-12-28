@@ -27,6 +27,7 @@ import dev.nenoeldeeb.education.absencerecord.presentation.screens.schedule.comp
 import dev.nenoeldeeb.education.absencerecord.presentation.screens.schedule.components.LengthSlider
 import dev.nenoeldeeb.education.absencerecord.presentation.screens.schedule.components.SCHEDULE_HOURS_LIST_TAG
 import dev.nenoeldeeb.education.absencerecord.presentation.theme.AbsenceRecordTheme
+import kotlinx.datetime.DayOfWeek
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -241,7 +242,7 @@ class LengthSliderAccessibilityTest {
 
     private fun oneBlock() =
         HourWithOccupancy(
-            hour = AvailableLessonHour(1, kotlinx.datetime.DayOfWeek.SATURDAY, 540, 50),
+            hour = AvailableLessonHour(1, DayOfWeek.SATURDAY, 540, 50),
             endMinutes = 590,
             assignedStudentIds = emptyList(),
             assignedCount = 0

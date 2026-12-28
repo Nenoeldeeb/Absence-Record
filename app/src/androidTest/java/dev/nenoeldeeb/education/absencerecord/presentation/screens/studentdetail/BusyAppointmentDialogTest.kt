@@ -28,6 +28,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import androidx.compose.material3.R as m3R
 
 @RunWith(AndroidJUnit4::class)
 class BusyAppointmentDialogTest {
@@ -143,13 +144,13 @@ class BusyAppointmentDialogTest {
         composeTestRule.waitForIdle()
         composeTestRule
             .onNodeWithContentDescription(
-                context.getString(androidx.compose.material3.R.string.m3c_time_picker_hour_text_field)
+                context.getString(m3R.string.m3c_time_picker_hour_text_field)
             )
             .performTextReplacement("9")
         composeTestRule.waitForIdle()
         composeTestRule
             .onNodeWithContentDescription(
-                context.getString(androidx.compose.material3.R.string.m3c_time_picker_minute_text_field)
+                context.getString(m3R.string.m3c_time_picker_minute_text_field)
             )
             .performTextReplacement("07")
         composeTestRule.waitForIdle()

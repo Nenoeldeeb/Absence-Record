@@ -9,6 +9,7 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
@@ -45,7 +46,7 @@ class AttendanceRepositoryImplTest {
             // Arrange
             val exception = RuntimeException("DB Error")
             val errorFlow =
-                kotlinx.coroutines.flow.flow<List<StudentAttendanceEntity>> { throw exception }
+                flow<List<StudentAttendanceEntity>> { throw exception }
             every { attendanceDao.getAttendanceForDate(any()) } returns errorFlow
 
             // Act

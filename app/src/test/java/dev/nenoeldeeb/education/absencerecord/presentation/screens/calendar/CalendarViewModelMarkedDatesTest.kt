@@ -11,6 +11,7 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -200,7 +201,7 @@ class CalendarViewModelMarkedDatesTest : CalendarViewModelTestBase() {
             coEvery { studentManagementUseCases.getAllStudentsUseCase() } returns
                 flowOf(Result.success(listOf(Student(1, "Layla"))))
             coEvery { recordStudentAttendanceUseCase(any()) } coAnswers {
-                kotlinx.coroutines.delay(100)
+                delay(100)
                 Result.success(1L)
             }
             createViewModel(ClassFilterRepositoryImpl())
@@ -220,7 +221,7 @@ class CalendarViewModelMarkedDatesTest : CalendarViewModelTestBase() {
             coEvery { studentManagementUseCases.getAllStudentsUseCase() } returns
                 flowOf(Result.success(listOf(Student(1, "Layla"))))
             coEvery { deleteStudentAttendanceUseCase(any(), any()) } coAnswers {
-                kotlinx.coroutines.delay(100)
+                delay(100)
                 Result.success(Unit)
             }
             createViewModel(ClassFilterRepositoryImpl())

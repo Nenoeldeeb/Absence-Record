@@ -21,6 +21,7 @@ import dev.nenoeldeeb.education.absencerecord.domain.models.Student
 import dev.nenoeldeeb.education.absencerecord.presentation.screens.students.components.defaultExportFileName
 import dev.nenoeldeeb.education.absencerecord.presentation.screens.students.components.handleStudentClickBehavior
 import dev.nenoeldeeb.education.absencerecord.presentation.screens.students.components.handleStudentLongPressBehavior
+import kotlinx.datetime.LocalDate
 
 @Composable
 fun StudentsScreen(
@@ -144,7 +145,7 @@ fun StudentsScreen(
         remember(viewModel) { { expanded: Boolean -> viewModel.onEvent(StudentsScreenEvent.ToggleMonthDropdown(expanded)) } }
     val onMonthSelected =
         remember(viewModel) {
-            { month: kotlinx.datetime.LocalDate? ->
+            { month: LocalDate? ->
                 viewModel.onEvent(StudentsScreenEvent.UpdateSelectedMonth(month))
             }
         }

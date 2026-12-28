@@ -11,6 +11,7 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -46,9 +47,9 @@ class BackupVersionCompatibilityTest {
     private fun serve(content: String) {
         coEvery { storageRepository.readTextFromUri(uri, any()) } returns Result.success(content)
         coEvery {
-            serializationService.decodeFromString(content, any<kotlinx.serialization.KSerializer<*>>())
+            serializationService.decodeFromString(content, any<KSerializer<*>>())
         } answers {
-            val serializer = secondArg<kotlinx.serialization.KSerializer<*>>()
+            val serializer = secondArg<KSerializer<*>>()
             runCatching { json.decodeFromString(serializer, content) }
         }
     }

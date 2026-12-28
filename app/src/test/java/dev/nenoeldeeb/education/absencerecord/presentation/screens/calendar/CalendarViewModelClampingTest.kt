@@ -2,6 +2,7 @@ package dev.nenoeldeeb.education.absencerecord.presentation.screens.calendar
 
 import dev.nenoeldeeb.education.absencerecord.data.repositories.ClassFilterRepositoryImpl
 import dev.nenoeldeeb.education.absencerecord.domain.models.Student
+import dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance
 import dev.nenoeldeeb.education.absencerecord.domain.models.StudentClass
 import dev.nenoeldeeb.education.absencerecord.domain.usecases.ClassManagementUseCases
 import io.mockk.coEvery
@@ -38,8 +39,8 @@ class CalendarViewModelClampingTest : CalendarViewModelTestBase() {
             val classes = listOf(class1, class2)
             val attendance =
                 listOf(
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(studentId = 1, date = date),
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(studentId = 2, date = date)
+                    StudentAttendance(studentId = 1, date = date),
+                    StudentAttendance(studentId = 2, date = date)
                 )
 
             coEvery { studentManagementUseCases.getAllStudentsUseCase() } returns flowOf(Result.success(students))
@@ -87,9 +88,9 @@ class CalendarViewModelClampingTest : CalendarViewModelTestBase() {
             val classes = listOf(class1, class2)
             val attendance =
                 listOf(
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(studentId = 1, date = date),
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(studentId = 2, date = date),
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(studentId = 3, date = date)
+                    StudentAttendance(studentId = 1, date = date),
+                    StudentAttendance(studentId = 2, date = date),
+                    StudentAttendance(studentId = 3, date = date)
                 )
 
             coEvery { studentManagementUseCases.getAllStudentsUseCase() } returns flowOf(Result.success(students))
@@ -135,7 +136,7 @@ class CalendarViewModelClampingTest : CalendarViewModelTestBase() {
             val classes = listOf(class1)
             val attendance =
                 listOf(
-                    dev.nenoeldeeb.education.absencerecord.domain.models.StudentAttendance(studentId = 1, date = date)
+                    StudentAttendance(studentId = 1, date = date)
                 )
 
             coEvery { studentManagementUseCases.getAllStudentsUseCase() } returns flowOf(Result.success(students))
