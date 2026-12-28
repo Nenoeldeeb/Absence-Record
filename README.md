@@ -46,6 +46,7 @@ This project leverages the latest tools and libraries in the Android ecosystem t
 - **[Room Database](https://developer.android.com/training/data-storage/room)**: An abstraction layer over SQLite to allow fluent database access and robust local data storage.
 - **[Kotlinx Serialization](https://kotlinlang.org/docs/serialization.html)**: Provides accurate and efficient JSON serialization/deserialization for import/export features.
 - **[Kotlinx Datetime](https://github.com/Kotlin/kotlinx-datetime)**: A multiplatform library for working with date and time.
+- **[Kotlinx IO](https://github.com/Kotlin/kotlinx-io)**: A multiplatform library for buffered byte-stream and filesystem I/O.
 - **[Accompanist](https://github.com/google/accompanist)**: A collection of extension libraries for Jetpack Compose.
 
 ### Architecture & Design Principles

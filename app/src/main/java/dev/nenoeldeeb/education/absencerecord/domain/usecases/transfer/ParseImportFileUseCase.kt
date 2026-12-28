@@ -46,7 +46,12 @@ class ParseImportFileUseCase(
                     } else {
                         Result.success(
                             ParsedImportData(
-                                students = backup.students.map { ParsedStudentImportData(it) },
+                                students =
+                                    backup.students.mapIndexed {
+                                            index,
+                                            student ->
+                                        ParsedStudentImportData(student, index + 1)
+                                    },
                                 availableHours = backup.availableHours
                             )
                         )
@@ -59,7 +64,12 @@ class ParseImportFileUseCase(
                             onSuccess = { legacyData ->
                                 Result.success(
                                     ParsedImportData(
-                                        students = legacyData.map { ParsedStudentImportData(it) },
+                                        students =
+                                            legacyData.mapIndexed {
+                                                    index,
+                                                    student ->
+                                                ParsedStudentImportData(student, index + 1)
+                                            },
                                         availableHours = emptyList()
                                     )
                                 )

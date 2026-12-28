@@ -6,6 +6,8 @@ import dev.nenoeldeeb.education.absencerecord.data.datasources.local.entities.Bu
 import dev.nenoeldeeb.education.absencerecord.data.datasources.local.entities.LessonAssignmentEntity
 import dev.nenoeldeeb.education.absencerecord.domain.services.ScheduleRules
 import org.junit.jupiter.api.Test
+import kotlin.math.abs
+import kotlin.math.roundToLong
 import kotlin.system.measureNanoTime
 
 /**
@@ -77,6 +79,11 @@ class DayPlanningPerformanceTest {
         return DayPlanningInputs(hours, assignments, busy, names)
     }
 
+    private fun formatTenths(value: Double): String {
+        val scaled = (value * 10.0).roundToLong()
+        return "${scaled / 10}.${abs(scaled % 10)}"
+    }
+
     private fun measure(
         label: String,
         inputs: DayPlanningInputs,
@@ -91,7 +98,7 @@ class DayPlanningPerformanceTest {
         println(
             "$label: ${inputs.hours.size} blocks, ${inputs.assignments.size} students, " +
                 "${inputs.busy.size} commitments -> " +
-                "median ${"%.1f".format(medianMs)} ms, worst ${"%.1f".format(worstMs)} ms"
+                "median ${formatTenths(medianMs)} ms, worst ${formatTenths(worstMs)} ms"
         )
         check(inputs.hours.size == expectedBlocks)
         check(timings[runs / 2] < 1_000_000_000L) {

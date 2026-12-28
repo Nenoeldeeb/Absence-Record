@@ -16,6 +16,7 @@ jvmTarget = "25"
 kotlin = "2.4.21"
 kotlinxCoroutines = "1.11.0"
 kotlinxDatetime = "0.8.0"
+kotlinxIo = "0.9.3"
 kotlinxSerializationJson = "1.13.0"
 ksp = "2.3.6"
 ktlint = "14.2.0"
@@ -53,6 +54,7 @@ jetbrains-kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name =
 jetbrains-kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 jetbrains-kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 jetbrains-kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinxDatetime" }
+jetbrains-kotlinx-io-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-io-core", version.ref = "kotlinxIo" }
 jetbrains-kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 junit4 = { group = "junit", name = "junit", version.ref = "junit4" }
 junit6-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit6" }

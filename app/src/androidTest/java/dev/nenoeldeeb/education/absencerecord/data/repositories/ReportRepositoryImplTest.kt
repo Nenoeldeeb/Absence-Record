@@ -10,6 +10,7 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
+import kotlinx.io.files.Path
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -17,7 +18,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
 
 /**
  * Instrumentation tests for [ReportRepositoryImpl].
@@ -28,18 +28,18 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class ReportRepositoryImplTest {
     private lateinit var context: Context
-    private lateinit var cacheDir: File
+    private lateinit var cacheDir: Path
 
     @Before
     fun setUp() {
         context = InstrumentationRegistry.getInstrumentation().targetContext
-        cacheDir = File(context.cacheDir, "shared_images")
+        cacheDir = Path(context.cacheDir.path, "shared_images")
     }
 
     @After
     fun tearDown() {
         // Clean up generated files
-        cacheDir.deleteRecursively()
+        TestFileSystemHelper.deleteRecursively(cacheDir)
     }
 
     private fun createRepository(scheduler: TestCoroutineScheduler): ReportRepository {
@@ -74,9 +74,9 @@ class ReportRepositoryImplTest {
 
             // Verify file exists
             val expectedFileName = "calendar_${studentName}_$month.png"
-            val file = File(cacheDir, expectedFileName)
-            assertTrue("File should exist", file.exists())
-            assertTrue("File should have content", file.length() > 0)
+            val file = Path(cacheDir, expectedFileName)
+            assertTrue("File should exist", TestFileSystemHelper.exists(file))
+            assertTrue("File should have content", TestFileSystemHelper.byteSize(file) > 0L)
         }
 
     @Test
@@ -95,9 +95,9 @@ class ReportRepositoryImplTest {
 
             // Read the generated file and verify it's a valid bitmap
             val expectedFileName = "calendar_${studentName}_$month.png"
-            val file = File(cacheDir, expectedFileName)
+            val file = Path(cacheDir, expectedFileName)
 
-            val bitmap = BitmapFactory.decodeFile(file.absolutePath)
+            val bitmap = BitmapFactory.decodeFile(file.toString())
 
             // Assert
             assertNotNull("Should decode to valid bitmap", bitmap)
@@ -211,14 +211,14 @@ class ReportRepositoryImplTest {
             assertTrue(result1.isSuccess)
 
             val expectedFileName = "calendar_${studentName}_$month.png"
-            val file = File(cacheDir, expectedFileName)
+            val file = Path(cacheDir, expectedFileName)
 
             // Act - Generate second report (should overwrite)
             val result2 = repository.generateAndSaveReport(studentName, month, attendance2)
 
             // Assert
             assertTrue(result2.isSuccess)
-            assertTrue("File should still exist after overwrite", file.exists())
+            assertTrue("File should still exist after overwrite", TestFileSystemHelper.exists(file))
         }
 
     @Test
@@ -244,6 +244,19 @@ class ReportRepositoryImplTest {
                 "Authority should contain fileprovider",
                 uri.authority?.contains("fileprovider") == true
             )
+        }
+
+    @Test
+    fun generateAndSaveReport_sanitizesPathSeparatorsInStudentName() =
+        runTest {
+            val repository = createRepository(testScheduler)
+            val month = LocalDate(2023, 10, 1)
+            val result = repository.generateAndSaveReport("أحمد / مجموعة ١", month, listOf(month))
+            assertTrue(result.isSuccess)
+            assertTrue(result.getOrNull()!!.startsWith("content://"))
+            val file = Path(cacheDir, "calendar_أحمد _ مجموعة ١_2023-10-01.png")
+            assertTrue("Sanitized file should exist inside shared_images", TestFileSystemHelper.exists(file))
+            assertTrue("Sanitized file should have content", TestFileSystemHelper.byteSize(file) > 0L)
         }
 
     // endregion
