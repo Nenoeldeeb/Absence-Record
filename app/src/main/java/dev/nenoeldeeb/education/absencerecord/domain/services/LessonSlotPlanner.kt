@@ -7,7 +7,6 @@ import dev.nenoeldeeb.education.absencerecord.domain.models.PlannedHour
 import dev.nenoeldeeb.education.absencerecord.domain.models.PlannedSlot
 import dev.nenoeldeeb.education.absencerecord.domain.models.SlotConflict
 import dev.nenoeldeeb.education.absencerecord.domain.models.studentsLost
-import java.util.Locale
 
 /**
  * The ordering and slot-allocation rules for a lesson block (FR-016…FR-030).
@@ -181,7 +180,7 @@ object LessonSlotPlanner {
     /**
      * Earliest next commitment first, then alphabetical, then by id.
      *
-     * Names compare case-insensitively under [Locale.ROOT] so the same data never
+     * Names compare case-insensitively using Kotlin's locale-invariant [String.lowercase] so the same data never
      * yields different orders in different locales (FR-022, FR-023). The final
      * tie-break on id means two students sharing a name can never produce an
      * ambiguous order (FR-024).
@@ -190,7 +189,7 @@ object LessonSlotPlanner {
         Comparator { a, b ->
             val byCommitment = nextCommitmentById.getValue(a.id).compareTo(nextCommitmentById.getValue(b.id))
             if (byCommitment != 0) return@Comparator byCommitment
-            val byName = a.name.lowercase(Locale.ROOT).compareTo(b.name.lowercase(Locale.ROOT))
+            val byName = a.name.lowercase().compareTo(b.name.lowercase())
             if (byName != 0) byName else a.id.compareTo(b.id)
         }
 }

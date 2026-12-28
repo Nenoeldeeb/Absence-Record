@@ -2,6 +2,15 @@
 SYNC IMPACT REPORT
 ==================
 
+--- Amendment 2026-12-27 (009-kotlin-library-migration) ---
+- Version change: 1.2.0 → 1.3.0
+- List of modified principles:
+  * Principle III: Androidx & Jetpack-First Architecture (added kotlinx-io approval and KMP standard library portability rule)
+- Added to Core Technologies & Constraints: Kotlinx IO (`org.jetbrains.kotlinx:kotlinx-io-core`) and `java.*` boundary constraint (zero `java.*` in `domain/` and `presentation/`; confine `java.io.File` solely to mandatory Android SDK signatures such as `FileProvider.getUriForFile`)
+- Governance-mandated docs updated:
+  * AGENTS.md (✅)
+  * README.md (✅)
+
 --- Amendment 2026-10-12 (brownfield bootstrap) ---
 - Version change: 1.1.0 → 1.2.0
 - List of modified principles: None. Principles I–VI are left byte-identical;
@@ -82,10 +91,15 @@ raw `Job` instances.
 
 Prioritize Jetpack Compose for UI, Room Database for persistent storage,
 Kotlinx Serialization (`@Serializable`) for data serialization (e.g.,
-import/export functionality), and `kotlinx-datetime` for all date/time
-operations. We strictly prohibit the use of `java.time`. We prohibit hardcoding
-user-facing strings; all strings must reside in `strings.xml` (with Arabic
-translations supported in `values-ar/`) and be wrapped via the `UiText`
+import/export functionality), `kotlinx-datetime` for all date/time
+operations, and `kotlinx-io` (`org.jetbrains.kotlinx:kotlinx-io-core`) for
+multiplatform file and byte-stream I/O. We strictly prohibit the use of
+`java.time`. Production `domain/` and `presentation/` code MUST remain free of
+direct `java.*` imports and JVM-only standard library calls; `data/` confines
+`java.io.File` strictly to mandatory Android SDK signatures that have no
+multiplatform overload (such as `FileProvider.getUriForFile`). We prohibit
+hardcoding user-facing strings; all strings must reside in `strings.xml` (with
+Arabic translations supported in `values-ar/`) and be wrapped via the `UiText`
 utility. Dependency injection is manual, utilizing `AppContainer` and
 `AppViewModelProvider`.
 
@@ -196,6 +210,11 @@ preferred over letting a ViewModel grow.
   kotlinx.serialization to serialize and deserialize data.
 - **Kotlinx Datetime**: Date representation must exclusively use
   kotlinx-datetime types.
+- **Kotlinx IO**: Multiplatform file and byte-stream I/O uses
+  `org.jetbrains.kotlinx:kotlinx-io-core` (`Buffer`, `Source`/`Sink`,
+  `SystemFileSystem`, `Path`). `java.io.File` is confined strictly to
+  unavoidable Android SDK boundaries (such as `FileProvider.getUriForFile`).
+  `coreLibraryDesugaring` remains enabled for API 26 compatibility.
 - **Manual Dependency Injection**: Manage dependencies via `AppContainer` and
   provide ViewModels through `AppViewModelProvider` to keep the DI model simple
   and transparent.
@@ -259,4 +278,4 @@ preferred over letting a ViewModel grow.
 - Development tools, including Spec-Kit commands, must consult these guidelines
   to ensure consistency.
 
-**Version**: 1.2.0 | **Ratified**: 2026-05-22 | **Last Amended**: 2026-10-12
+**Version**: 1.3.0 | **Ratified**: 2026-05-22 | **Last Amended**: 2026-12-27

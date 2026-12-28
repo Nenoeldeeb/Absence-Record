@@ -186,6 +186,24 @@ class LessonSlotPlannerOrderingTest {
         assertEquals(listOf(4, 7, 9), result.plan.slots.map { it.studentId })
     }
 
+    @Test
+    fun `mixed case names tie break case insensitively with id fallback`() {
+        val mixed =
+            plan(
+                students =
+                    listOf(
+                        student(1, "Ibrahim", listOf(tenOClock + 30)),
+                        student(2, "Jamal", listOf(tenOClock + 30)),
+                        student(3, "hannah", listOf(tenOClock + 30)),
+                        student(4, "inaya", listOf(tenOClock + 30))
+                    )
+            )
+        assertEquals(listOf("hannah", "Ibrahim", "inaya", "Jamal"), mixed.plan.slots.map { it.studentName })
+
+        val sameFolded = plan(students = listOf(student(9, "Ibrahim"), student(4, "ibrahim")))
+        assertEquals(listOf(4, 9), sameFolded.plan.slots.map { it.studentId })
+    }
+
     // endregion
 
     // region quickstart §2 rows 6-8: half-open slot boundaries (FR-028)
@@ -214,7 +232,7 @@ class LessonSlotPlannerOrderingTest {
 
     @Test
     fun `row 9 - a thirteenth student is refused on a 120 minute block`() {
-        val students = (1..13).map { student(it, "P%02d".format(it), listOf(clear)) }
+        val students = (1..13).map { student(it, "P${it.toString().padStart(2, '0')}", listOf(clear)) }
         val result = plan(start = tenOClock, duration = 120, students = students)
         assertEquals(12, result.plan.slots.size)
         assertEquals(1, result.dropped.size)

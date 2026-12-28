@@ -1,7 +1,6 @@
 package dev.nenoeldeeb.education.absencerecord.data.repositories
 
 import android.content.Context
-import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.nenoeldeeb.education.absencerecord.domain.models.StudentError
@@ -10,12 +9,12 @@ import dev.nenoeldeeb.education.absencerecord.domain.services.ImportCaps
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.runTest
+import kotlinx.io.files.Path
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
 
 /**
  * The size guard refuses an oversize file without materialising it (FR-063, SC-010).
@@ -27,11 +26,11 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class StorageRepositorySizeGuardTest {
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
-    private val testFiles = mutableListOf<File>()
+    private val testFiles = mutableListOf<Path>()
 
     @After
     fun tearDown() {
-        testFiles.forEach { it.delete() }
+        testFiles.forEach(TestFileSystemHelper::delete)
     }
 
     /** Bound to the runTest scheduler so the IO hop is driven by the test. */
@@ -42,10 +41,10 @@ class StorageRepositorySizeGuardTest {
         )
 
     private fun tempFile(content: String): String {
-        val file = File(context.cacheDir, "size-guard-${content.length}.json")
-        file.writeText(content)
+        val file = Path(context.cacheDir.path, "size-guard-${content.length}.json")
+        TestFileSystemHelper.writeText(file, content)
         testFiles += file
-        return file.toUri().toString()
+        return TestFileSystemHelper.toFileUri(file).toString()
     }
 
     @Test

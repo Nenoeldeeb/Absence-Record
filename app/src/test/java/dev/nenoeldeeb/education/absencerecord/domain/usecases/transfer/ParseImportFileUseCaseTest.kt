@@ -180,6 +180,58 @@ class ParseImportFileUseCaseTest {
                 assertTrue(result.isFailure)
                 assertEquals(exception, result.exceptionOrNull())
             }
+
+        @Test
+        fun `should assign distinct deterministic ids to duplicate students in versioned backup`() =
+            runTest {
+                val uriString = "content://file"
+                val duplicate = StudentExportData("John", "", listOf("2024-01-01"))
+                val jsonString = "{\"version\":3,\"students\":[],\"availableHours\":[]}"
+                val exportData =
+                    BackupExportData(
+                        students = listOf(duplicate, duplicate.copy()),
+                        availableHours = emptyList()
+                    )
+
+                coEvery { storageRepository.readTextFromUri(uriString, any()) } returns Result.success(jsonString)
+                every {
+                    serializationService.decodeFromString(jsonString, any<KSerializer<BackupExportData>>())
+                } returns Result.success(exportData)
+
+                val result = useCase(uriString)
+
+                assertTrue(result.isSuccess)
+                val students = result.getOrNull()?.students.orEmpty()
+                assertEquals(listOf(1, 2), students.map { it.id })
+                assertEquals(listOf(duplicate, duplicate), students.map { it.originalData })
+            }
+
+        @Test
+        fun `should assign distinct deterministic ids to duplicate students in legacy flat array`() =
+            runTest {
+                val uriString = "content://file"
+                val duplicate = StudentExportData("John", "", listOf("2024-01-01"))
+                val jsonString = "[{\"name\":\"John\",\"dates\":[\"2024-01-01\"]}]"
+                val legacyData = listOf(duplicate, duplicate.copy())
+
+                coEvery { storageRepository.readTextFromUri(uriString, any()) } returns Result.success(jsonString)
+                every {
+                    serializationService.decodeFromString(
+                        jsonString,
+                        any<KSerializer<List<StudentExportData>>>()
+                    )
+                } returns Result.success(legacyData)
+                every {
+                    serializationService.decodeFromString(jsonString, BackupExportData.serializer())
+                } returns Result.failure(StudentError.ImportParse)
+
+                val result = useCase(uriString)
+
+                assertTrue(result.isSuccess)
+                val students = result.getOrNull()?.students.orEmpty()
+                assertEquals(listOf(1, 2), students.map { it.id })
+                assertEquals(listOf(duplicate, duplicate), students.map { it.originalData })
+            }
     }
 
     @Test

@@ -17,9 +17,7 @@ sealed interface UiText {
     ) : UiText {
         override fun equals(other: Any?): Boolean {
             if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as StringResource
+            if (other !is StringResource) return false
 
             if (resId != other.resId) return false
             if (!args.contentEquals(other.args)) return false
@@ -41,9 +39,7 @@ sealed interface UiText {
     ) : UiText {
         override fun equals(other: Any?): Boolean {
             if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as PluralResource
+            if (other !is PluralResource) return false
 
             if (resId != other.resId) return false
             if (quantity != other.quantity) return false

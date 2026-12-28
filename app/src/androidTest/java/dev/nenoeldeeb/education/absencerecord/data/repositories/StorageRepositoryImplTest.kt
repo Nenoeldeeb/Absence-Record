@@ -2,19 +2,19 @@ package dev.nenoeldeeb.education.absencerecord.data.repositories
 
 import android.content.Context
 import android.net.Uri
-import androidx.core.net.toUri
+import android.os.ParcelFileDescriptor
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.runTest
+import kotlinx.io.files.Path
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
 
 /**
  * Instrumentation tests for [StorageRepositoryImpl].
@@ -25,21 +25,20 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class StorageRepositoryImplTest {
     private lateinit var context: Context
-    private lateinit var testDir: File
-    private val testFiles = mutableListOf<File>()
+    private lateinit var testDir: Path
+    private val testFiles = mutableListOf<Path>()
 
     @Before
     fun setUp() {
         context = InstrumentationRegistry.getInstrumentation().targetContext
-        testDir = File(context.cacheDir, "storage_test")
-        if (!testDir.exists()) testDir.mkdirs()
+        testDir = TestFileSystemHelper.cacheSubDir(context, "storage_test")
     }
 
     @After
     fun tearDown() {
         // Clean up test files
-        testFiles.forEach { it.delete() }
-        testDir.deleteRecursively()
+        testFiles.forEach(TestFileSystemHelper::delete)
+        TestFileSystemHelper.deleteRecursively(testDir)
     }
 
     /**
@@ -57,16 +56,16 @@ class StorageRepositoryImplTest {
     private fun createTestFile(
         name: String,
         content: String = ""
-    ): File {
-        val file = File(testDir, name)
-        file.writeText(content)
+    ): Path {
+        val file = Path(testDir, name)
+        TestFileSystemHelper.writeText(file, content)
         testFiles.add(file)
         return file
     }
 
-    private fun getFileUri(file: File): Uri {
-        return file.toUri()
-    }
+    private fun getFileUri(file: Path): Uri = TestFileSystemHelper.toFileUri(file)
+
+    private fun getContentUri(name: String): Uri = TestFileSystemHelper.toCacheContentUri("storage_test", name)
 
     // region readTextFromUri tests
 
@@ -169,7 +168,7 @@ class StorageRepositoryImplTest {
 
             // Assert
             assertTrue(result.isSuccess)
-            assertEquals(contentToWrite, file.readText())
+            assertEquals(contentToWrite, TestFileSystemHelper.readText(file))
         }
 
     @Test
@@ -186,7 +185,7 @@ class StorageRepositoryImplTest {
 
             // Assert
             assertTrue(result.isSuccess)
-            assertEquals(newContent, file.readText())
+            assertEquals(newContent, TestFileSystemHelper.readText(file))
         }
 
     @Test
@@ -202,7 +201,7 @@ class StorageRepositoryImplTest {
 
             // Assert
             assertTrue(result.isSuccess)
-            assertEquals("", file.readText())
+            assertEquals("", TestFileSystemHelper.readText(file))
         }
 
     @Test
@@ -219,8 +218,34 @@ class StorageRepositoryImplTest {
 
             // Assert
             assertTrue(result.isSuccess)
-            assertEquals(unicodeContent, file.readText())
+            assertEquals(unicodeContent, TestFileSystemHelper.readText(file))
         }
+
+    @Test
+    fun writeTextToUri_contentUri_truncatesShorterAndEmptyOverwrites() =
+        runTest {
+            val repository = createRepository(testScheduler)
+            val initial =
+                """{"version":3,"students":[{"name":"محمد أحمد إبراهيم","notes":"long prior backup payload"}]}"""
+            val shorter = """{"version":3}"""
+            val file = createTestFile("content_overwrite.json", initial)
+            val uri = getContentUri("content_overwrite.json")
+
+            val shorterResult = repository.writeTextToUri(uri.toString(), shorter)
+            assertTrue(shorterResult.isSuccess)
+            assertEquals(shorter, TestFileSystemHelper.readText(file))
+            assertEquals(shorter, repository.readTextFromUri(uri.toString()).getOrNull())
+
+            val emptyResult = repository.writeTextToUri(uri.toString(), "")
+            assertTrue(emptyResult.isSuccess)
+            assertEquals(0L, TestFileSystemHelper.byteSize(file))
+            assertEquals("", repository.readTextFromUri(uri.toString()).getOrNull())
+        }
+
+    @Test
+    fun openOutputStreamModeWt_requestsTruncateFlagOnDevice() {
+        assertTrue((ParcelFileDescriptor.parseMode("wt") and ParcelFileDescriptor.MODE_TRUNCATE) != 0)
+    }
 
     // endregion
 

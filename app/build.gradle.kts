@@ -1,5 +1,7 @@
-import java.io.FileInputStream
 import java.util.Properties
+import kotlin.io.path.Path
+import kotlin.io.path.exists
+import kotlin.io.path.inputStream
 
 plugins {
     alias(libs.plugins.android.application)
@@ -31,9 +33,9 @@ android {
 
     signingConfigs {
         val props = Properties()
-        val localProperties = File(rootDir, "signing.properties")
+        val localProperties = Path(rootDir.path, "signing.properties")
         if (localProperties.exists()) {
-            props.load(FileInputStream(localProperties))
+            localProperties.inputStream().use { props.load(it) }
         }
         getByName("debug") {
             storeFile = file(props.getProperty("debug.store.file"))
@@ -126,6 +128,7 @@ dependencies {
     implementation(libs.jetbrains.kotlinx.coroutines.android)
     implementation(libs.jetbrains.kotlinx.coroutines.core)
     implementation(libs.jetbrains.kotlinx.datetime)
+    implementation(libs.jetbrains.kotlinx.io.core)
     implementation(libs.jetbrains.kotlinx.serialization.json)
 
     // ksp
