@@ -14,6 +14,7 @@ import kotlinx.io.asOutputStream
 import kotlinx.io.buffered
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
+import java.io.File
 import kotlin.coroutines.cancellation.CancellationException
 
 class ReportRepositoryImpl(
@@ -52,7 +53,7 @@ class ReportRepositoryImpl(
                 }
                 val authority = "dev.nenoeldeeb.education.absencerecord.fileprovider"
                 // Sole platform File boundary: FileProvider has no Path/String overload (FR-007).
-                val uri = FileProvider.getUriForFile(context, authority, java.io.File(path.toString()))
+                val uri = FileProvider.getUriForFile(context, authority, File(path.toString()))
                 Result.success(uri.toString())
             } catch (e: Exception) {
                 reportPath?.let { runCatching { SystemFileSystem.delete(it, mustExist = false) } }

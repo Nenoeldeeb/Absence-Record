@@ -1,3 +1,4 @@
+import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
 import java.util.Properties
 import kotlin.io.path.Path
 import kotlin.io.path.exists
@@ -97,9 +98,9 @@ ktlint {
     android.set(true)
     verbose.set(true)
     reporters {
-        reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.HTML)
-        reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.CHECKSTYLE)
-        reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.PLAIN)
+        reporter(ReporterType.HTML)
+        reporter(ReporterType.CHECKSTYLE)
+        reporter(ReporterType.PLAIN)
     }
     filter {
         exclude { element -> element.file.path.contains("generated/") }

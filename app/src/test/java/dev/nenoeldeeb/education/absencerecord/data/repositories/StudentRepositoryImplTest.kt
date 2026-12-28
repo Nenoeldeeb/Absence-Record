@@ -9,6 +9,7 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -76,7 +77,7 @@ class StudentRepositoryImplTest {
             // Arrange
             val exception = RuntimeException("Dao Error")
             val errorFlow =
-                kotlinx.coroutines.flow.flow<StudentEntity?> {
+                flow<StudentEntity?> {
                     throw exception
                 }
             every { studentDao.getStudentById(1) } returns errorFlow
@@ -94,7 +95,7 @@ class StudentRepositoryImplTest {
         runTest {
             // Arrange
             val exception = RuntimeException("Dao Error")
-            val errorFlow = kotlinx.coroutines.flow.flow<List<StudentEntity>> { throw exception }
+            val errorFlow = flow<List<StudentEntity>> { throw exception }
             every { studentDao.getAllStudents() } returns errorFlow
 
             // Act

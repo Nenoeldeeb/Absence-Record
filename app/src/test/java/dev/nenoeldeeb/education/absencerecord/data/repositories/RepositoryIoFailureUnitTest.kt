@@ -13,6 +13,7 @@ import io.mockk.mockkStatic
 import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
 import io.mockk.verify
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import kotlinx.io.files.Path
@@ -150,7 +151,7 @@ class RepositoryIoFailureUnitTest {
         val repo = StorageRepositoryImpl(context, dispatchers)
 
         assertThrows(CancellationException::class.java) {
-            kotlinx.coroutines.runBlocking { repo.readTextFromUri("content://test/cancel", 1024L) }
+            runBlocking { repo.readTextFromUri("content://test/cancel", 1024L) }
         }
     }
 
@@ -184,7 +185,7 @@ class RepositoryIoFailureUnitTest {
         val repo = StorageRepositoryImpl(context, dispatchers)
 
         assertThrows(CancellationException::class.java) {
-            kotlinx.coroutines.runBlocking { repo.writeTextToUri("content://test/cancel-write", "x") }
+            runBlocking { repo.writeTextToUri("content://test/cancel-write", "x") }
         }
     }
 
@@ -241,7 +242,7 @@ class RepositoryIoFailureUnitTest {
         val repo = ReportRepositoryImpl(context, dispatchers)
 
         assertThrows(CancellationException::class.java) {
-            kotlinx.coroutines.runBlocking { repo.generateAndSaveReport("Test Student", month, emptyList()) }
+            runBlocking { repo.generateAndSaveReport("Test Student", month, emptyList()) }
         }
     }
 }

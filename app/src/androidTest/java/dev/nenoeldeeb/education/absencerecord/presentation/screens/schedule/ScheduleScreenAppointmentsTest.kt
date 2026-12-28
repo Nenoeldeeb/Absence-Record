@@ -20,6 +20,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import androidx.compose.material3.R as m3R
 
 @RunWith(AndroidJUnit4::class)
 class ScheduleScreenAppointmentsTest {
@@ -48,12 +49,12 @@ class ScheduleScreenAppointmentsTest {
         composeTestRule.waitForIdle()
         composeTestRule
             .onNodeWithContentDescription(
-                harness.getString(androidx.compose.material3.R.string.m3c_time_picker_hour_text_field)
+                harness.getString(m3R.string.m3c_time_picker_hour_text_field)
             )
             .performTextReplacement("9")
         composeTestRule.waitForIdle()
         val minuteSelector =
-            harness.getString(androidx.compose.material3.R.string.m3c_time_picker_minute_selection)
+            harness.getString(m3R.string.m3c_time_picker_minute_selection)
         if (
             composeTestRule
                 .onAllNodesWithContentDescription(minuteSelector)
@@ -65,7 +66,7 @@ class ScheduleScreenAppointmentsTest {
         }
         composeTestRule
             .onNodeWithContentDescription(
-                harness.getString(androidx.compose.material3.R.string.m3c_time_picker_minute_text_field)
+                harness.getString(m3R.string.m3c_time_picker_minute_text_field)
             )
             .performTextReplacement("07")
         composeTestRule.waitForIdle()

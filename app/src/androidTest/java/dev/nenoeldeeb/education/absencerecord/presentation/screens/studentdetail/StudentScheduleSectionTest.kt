@@ -1,5 +1,6 @@
 package dev.nenoeldeeb.education.absencerecord.presentation.screens.studentdetail
 
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -62,7 +63,7 @@ class StudentScheduleSectionTest {
                 StudentScheduleSection(
                     uiState = state,
                     onEvent = onEvent,
-                    modifier = androidx.compose.ui.Modifier
+                    modifier = Modifier
                 )
             }
         }

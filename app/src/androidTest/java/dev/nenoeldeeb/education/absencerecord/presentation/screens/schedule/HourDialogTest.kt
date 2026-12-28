@@ -34,6 +34,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import androidx.compose.material3.R as m3R
 
 @RunWith(AndroidJUnit4::class)
 class HourDialogTest {
@@ -127,12 +128,12 @@ class HourDialogTest {
 
         composeTestRule
             .onNodeWithContentDescription(
-                context.getString(androidx.compose.material3.R.string.m3c_time_picker_hour_text_field)
+                context.getString(m3R.string.m3c_time_picker_hour_text_field)
             )
             .performTextReplacement("9")
         composeTestRule.waitForIdle()
         val minuteSelector =
-            context.getString(androidx.compose.material3.R.string.m3c_time_picker_minute_selection)
+            context.getString(m3R.string.m3c_time_picker_minute_selection)
         if (
             composeTestRule
                 .onAllNodesWithContentDescription(minuteSelector)
@@ -144,7 +145,7 @@ class HourDialogTest {
         }
         composeTestRule
             .onNodeWithContentDescription(
-                context.getString(androidx.compose.material3.R.string.m3c_time_picker_minute_text_field)
+                context.getString(m3R.string.m3c_time_picker_minute_text_field)
             )
             .performTextReplacement("07")
         composeTestRule.waitForIdle()
