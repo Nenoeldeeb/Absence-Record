@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.6.3] - 2026-12-30
+
+### Under the hood
+- **Completed KMP-common cleanup across Room and test suites.** Switched `AppDatabase` and `TestDatabaseModule` to Room 2.8.5's reified database builders (`Room.databaseBuilder<AppDatabase>` and `Room.inMemoryDatabaseBuilder<AppDatabase>`), bound `AppDatabase`'s `@Volatile` field to `kotlin.concurrent.Volatile`, migrated `DayPlanningPerformanceTest` and `ScheduleDayRenderMeasurementTest` off `measureNanoTime` / `System.nanoTime()` onto `kotlin.time.measureTime`, and replaced `ByteArrayInputStream`, `ByteArrayOutputStream`, `System.nanoTime()`, and `::class.java` in `RepositoryIoFailureUnitTest` with `kotlinx-io` `Buffer` streams, `Random`, and `assertFailsWith`.
+- **Enabled Gradle configuration cache (`org.gradle.configuration-cache = true`)** in `gradle.properties` for faster incremental builds.
+
 ## [1.6.2] - 2026-12-28
 
 ### Fixed
@@ -81,6 +87,7 @@ All notable changes to this project are documented in this file.
 - Constitution amended to v1.2.0.
 - Build upgrades: Gradle 9.6.0, AGP 9.4.1, Kotlin 2.4.21, KSP 2.3.6, Compose BOM 2026.09.00, Room 2.8.5, JUnit 6.1.3, core-ktx 1.19.1.
 
+[1.6.3]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.6.3
 [1.6.2]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.6.2
 [1.6.1]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.6.1
 [1.6.0]: https://github.com/Nenoeldeeb/Absence-Record/releases/tag/v1.6.0
