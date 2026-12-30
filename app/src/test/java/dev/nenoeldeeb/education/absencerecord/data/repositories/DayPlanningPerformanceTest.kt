@@ -8,7 +8,7 @@ import dev.nenoeldeeb.education.absencerecord.domain.services.ScheduleRules
 import org.junit.jupiter.api.Test
 import kotlin.math.abs
 import kotlin.math.roundToLong
-import kotlin.system.measureNanoTime
+import kotlin.time.measureTime
 
 /**
  * SC-019: the cost of deriving running orders at the largest size the app allows.
@@ -92,7 +92,7 @@ class DayPlanningPerformanceTest {
         inputs.planAllHours() // warm up: class loading is not the cost under test
         val runs = 10
         val timings =
-            LongArray(runs) { _ -> measureNanoTime { inputs.planAllHours() } }.sorted()
+            LongArray(runs) { _ -> measureTime { inputs.planAllHours() }.inWholeNanoseconds }.sorted()
         val medianMs = timings[runs / 2] / 1_000_000.0
         val worstMs = timings.last() / 1_000_000.0
         println(

@@ -21,6 +21,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlin.time.measureTime
 
 /**
  * The device half of SC-019: rendering a full day of the schedule.
@@ -110,10 +111,10 @@ class ScheduleDayRenderMeasurementTest {
             }
         }
         return counts.associateWith { count ->
-            val started = System.nanoTime()
-            stateFlow.value = stateFor(fullDay(count = count, blockMinutes = blockMinutes))
-            composeTestRule.waitForIdle()
-            (System.nanoTime() - started) / 1_000_000
+            measureTime {
+                stateFlow.value = stateFor(fullDay(count = count, blockMinutes = blockMinutes))
+                composeTestRule.waitForIdle()
+            }.inWholeMilliseconds
         }
     }
 

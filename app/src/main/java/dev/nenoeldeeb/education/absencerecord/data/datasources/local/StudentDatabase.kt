@@ -19,6 +19,7 @@ import dev.nenoeldeeb.education.absencerecord.data.datasources.local.entities.St
 import dev.nenoeldeeb.education.absencerecord.data.datasources.local.entities.StudentClassEntity
 import dev.nenoeldeeb.education.absencerecord.data.datasources.local.entities.StudentEntity
 import kotlinx.datetime.LocalDate
+import kotlin.concurrent.Volatile
 
 @Database(
     entities = [
@@ -175,8 +176,9 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun getDatabase(context: Context): AppDatabase =
             instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
-                    context.applicationContext, AppDatabase::class.java, "students.db"
+                instance ?: Room.databaseBuilder<AppDatabase>(
+                    context = context.applicationContext,
+                    name = "students.db"
                 ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also { instance = it }
             }
     }

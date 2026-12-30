@@ -22,7 +22,7 @@ object TestDatabaseModule {
      */
     fun createInMemoryDatabase(): AppDatabase {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        return Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+        return Room.inMemoryDatabaseBuilder<AppDatabase>(context)
             .allowMainThreadQueries()
             .build()
     }
