@@ -16,21 +16,25 @@ import io.mockk.verify
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
+import kotlinx.io.Buffer
+import kotlinx.io.asInputStream
+import kotlinx.io.asOutputStream
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
 import kotlinx.io.files.SystemTemporaryDirectory
+import kotlinx.io.readString
+import kotlinx.io.writeString
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
-import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.OutputStream
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.random.Random
+import kotlin.test.assertFailsWith
 
 class RepositoryIoFailureUnitTest {
     private lateinit var context: Context
@@ -45,7 +49,7 @@ class RepositoryIoFailureUnitTest {
         every { context.contentResolver } returns contentResolver
         mockkStatic(Uri::class)
         mockkObject(CalendarImageGenerator)
-        tempRoot = Path(SystemTemporaryDirectory, "repo-io-failure-${System.nanoTime()}")
+        tempRoot = Path(SystemTemporaryDirectory, "repo-io-failure-${Random.nextLong().toULong()}")
         SystemFileSystem.createDirectories(tempRoot, mustCreate = false)
         every { context.cacheDir } returns File(tempRoot.toString())
     }
@@ -83,7 +87,8 @@ class RepositoryIoFailureUnitTest {
         runTest {
             val payload = "مرحبا 🎉\nLine 2"
             val uri = mockUri("content://test/read", "content")
-            every { contentResolver.openInputStream(uri) } returns ByteArrayInputStream(payload.encodeToByteArray())
+            every { contentResolver.openInputStream(uri) } returns
+                Buffer().apply { writeString(payload) }.asInputStream()
             val repo = StorageRepositoryImpl(context, dispatchers)
 
             val result = repo.readTextFromUri("content://test/read", 1024L)
@@ -96,16 +101,16 @@ class RepositoryIoFailureUnitTest {
     fun `writeTextToUri flushes UTF-8 content to content OutputStream`() =
         runTest {
             val payload = "مرحبا 🎉\nLine 2"
-            val output = ByteArrayOutputStream()
+            val output = Buffer()
             val uri = mockUri("content://test/write", "content")
-            every { contentResolver.openOutputStream(uri, "wt") } returns output
+            every { contentResolver.openOutputStream(uri, "wt") } returns output.asOutputStream()
             val repo = StorageRepositoryImpl(context, dispatchers)
 
             val result = repo.writeTextToUri("content://test/write", payload)
 
             assertTrue(result.isSuccess)
             verify(exactly = 1) { contentResolver.openOutputStream(uri, "wt") }
-            assertEquals(payload, output.toByteArray().decodeToString())
+            assertEquals(payload, output.readString())
         }
 
     @Test
@@ -124,7 +129,8 @@ class RepositoryIoFailureUnitTest {
     fun `readTextFromUri returns ImportFileTooLarge when ASCII bytes exceed maxBytes`() =
         runTest {
             val uri = mockUri("content://test/big", "content")
-            every { contentResolver.openInputStream(uri) } returns ByteArrayInputStream("x".repeat(1025).encodeToByteArray())
+            every { contentResolver.openInputStream(uri) } returns
+                Buffer().apply { writeString("x".repeat(1025)) }.asInputStream()
             val repo = StorageRepositoryImpl(context, dispatchers)
 
             val result = repo.readTextFromUri("content://test/big", 1024L)
@@ -136,7 +142,8 @@ class RepositoryIoFailureUnitTest {
     fun `readTextFromUri returns ImportFileTooLarge when multi-byte Arabic exceeds maxBytes`() =
         runTest {
             val uri = mockUri("content://test/arabic", "content")
-            every { contentResolver.openInputStream(uri) } returns ByteArrayInputStream("ط".repeat(600).encodeToByteArray())
+            every { contentResolver.openInputStream(uri) } returns
+                Buffer().apply { writeString("ط".repeat(600)) }.asInputStream()
             val repo = StorageRepositoryImpl(context, dispatchers)
 
             val result = repo.readTextFromUri("content://test/arabic", 1024L)
@@ -150,7 +157,7 @@ class RepositoryIoFailureUnitTest {
         every { contentResolver.openInputStream(uri) } throws CancellationException("cancelled")
         val repo = StorageRepositoryImpl(context, dispatchers)
 
-        assertThrows(CancellationException::class.java) {
+        assertFailsWith<CancellationException> {
             runBlocking { repo.readTextFromUri("content://test/cancel", 1024L) }
         }
     }
@@ -184,7 +191,7 @@ class RepositoryIoFailureUnitTest {
         every { contentResolver.openOutputStream(uri, "wt") } throws CancellationException("cancelled")
         val repo = StorageRepositoryImpl(context, dispatchers)
 
-        assertThrows(CancellationException::class.java) {
+        assertFailsWith<CancellationException> {
             runBlocking { repo.writeTextToUri("content://test/cancel-write", "x") }
         }
     }
@@ -241,7 +248,7 @@ class RepositoryIoFailureUnitTest {
         } throws CancellationException("cancelled")
         val repo = ReportRepositoryImpl(context, dispatchers)
 
-        assertThrows(CancellationException::class.java) {
+        assertFailsWith<CancellationException> {
             runBlocking { repo.generateAndSaveReport("Test Student", month, emptyList()) }
         }
     }
